@@ -19,12 +19,19 @@ export const COPY = {
     nav: { home: 'Home', work: 'The work', people: 'People', contact: 'Contact', stage: 'Bamat HaUma' },
     meta: {
       title: 'KDM · Kedem',
-      description: 'KDM builds institutions of Jewish and Israeli culture in Jerusalem: a school, a fellowship, an institute, and a public stage for big ideas.',
+      description: 'KDM is a firm of cultural builders in Jerusalem. With KDM Institute, its nonprofit arm, it builds schools, fellowships, research, and public programmes.',
     },
     home: {
       kicker: 'Jerusalem',
-      title: ['Old ideas.', 'New institutions.'],
-      lead: 'KDM builds institutions of Jewish and Israeli culture in Jerusalem: a school, a fellowship, an institute for educators, and a public stage for big ideas.',
+      title: ['Cultural', 'builders.'],
+      lead: 'KDM is Theo Landau and Avital Schreiber Levy’s firm. We build institutions of real calibre, in Israel and for the world: schools, fellowships, public programmes, and the ideas behind them.',
+      arms: {
+        title: 'Two arms, one name',
+        list: [
+          { name: 'KDM', tag: 'The firm', body: 'Hired to build. Schools, conferences, fellowships, and programmes for governments and institutions, from the first idea to opening day.', cta: ['Work with us', '#contact'] },
+          { name: 'KDM Institute', tag: 'The nonprofit', body: 'Carries the mission: research, building new schools, fellowships, and scholarships.', cta: ['About the Institute', 'institute/'] },
+        ],
+      },
       indexTitle: 'The work',
       featureKicker: 'Bamat HaUma · ICC Jerusalem',
       peopleKicker: 'Who we are',
@@ -60,14 +67,14 @@ export const COPY = {
       },
       institute: {
         short: 'KDM Institute',
-        tag: 'Working name · Coming soon',
+        tag: 'Nonprofit · Research, schools, fellowships',
         title: 'KDM Institute',
-        lead: 'An institute for growing the teachers and school leaders this kind of education needs.', // DRAFT
+        lead: 'KDM’s nonprofit arm, for the work that serves the public: research, new schools, and fellowships.',
         body: [
-          'A school is only as good as its teachers. The Institute will train and support educators and school leaders in Jewish classical education, in Jerusalem and beyond.', // DRAFT
-          'The name, the programme, and the first cohort are still being shaped. Write to us if you’d like to be part of it.',
+          'The Institute carries the mission. It researches the questions Israeli education and society need answered, builds new schools such as Kedem, and runs fellowships for the people who will lead them.',
+          'Its own site is on the way. If you’d like to support the Institute or take part in its work, write to us.',
         ],
-        facts: [['Status', 'In development']],
+        facts: [['Arm', 'Nonprofit'], ['Work', 'Research, schools, fellowships, scholarships']],
       },
       ivri: {
         short: 'Ivri',
@@ -132,7 +139,7 @@ export const COPY = {
     contact: {
       kicker: 'Contact',
       title: 'Write to us.',
-      body: 'For partnerships, speaking, the Institute, or anything else.',
+      body: 'To hire KDM, to support the Institute, or for anything else.',
       cta: 'Send an email',
     },
     footer: { line: 'KDM · Kedem · Jerusalem', school: 'Kedem School' },
@@ -149,12 +156,19 @@ export const COPY = {
     nav: { home: 'בית', work: 'מה אנחנו עושים', people: 'מי אנחנו', contact: 'צרו קשר', stage: 'במת האומה' },
     meta: {
       title: 'KDM · קדם',
-      description: 'KDM בונה מוסדות של תרבות יהודית וישראלית בירושלים: בית ספר, תוכנית עמיתים, מכון למחנכים ובמה ציבורית לרעיונות גדולים.',
+      description: 'KDM היא חברה של בוני תרבות בירושלים. יחד עם מכון KDM, הזרוע ללא מטרות רווח, היא בונה בתי ספר, תוכניות עמיתים, מחקר ותוכניות ציבוריות.',
     },
     home: {
       kicker: 'ירושלים',
-      title: ['רעיונות עתיקים.', 'מוסדות חדשים.'],
-      lead: 'KDM בונה מוסדות של תרבות יהודית וישראלית בירושלים: בית ספר, תוכנית עמיתים, מכון למחנכים ובמה ציבורית לרעיונות גדולים.',
+      title: ['בוני', 'תרבות.'],
+      lead: 'KDM היא החברה של תיאו לנדאו ואביטל שרייבר לוי. אנחנו בונים מוסדות ברמה הגבוהה ביותר, בישראל ובשביל העולם: בתי ספר, תוכניות עמיתים, תוכניות ציבוריות והרעיונות שמאחוריהם.',
+      arms: {
+        title: 'שתי זרועות, שם אחד',
+        list: [
+          { name: 'KDM', tag: 'החברה', body: 'שוכרים אותנו כדי לבנות: בתי ספר, כנסים, תוכניות עמיתים ותוכניות לממשלות ולמוסדות, מהרעיון הראשון ועד יום הפתיחה.', cta: ['לעבוד איתנו', '#contact'] },
+          { name: 'מכון KDM', tag: 'ללא מטרות רווח', body: 'נושא את השליחות: מחקר, הקמת בתי ספר חדשים, תוכניות עמיתים ומלגות.', cta: ['על המכון', 'institute/'] },
+        ],
+      },
       indexTitle: 'מה אנחנו עושים',
       featureKicker: 'במת האומה · בנייני האומה',
       peopleKicker: 'מי אנחנו',
@@ -190,14 +204,14 @@ export const COPY = {
       },
       institute: {
         short: 'מכון KDM',
-        tag: 'שם זמני · בקרוב',
+        tag: 'ללא מטרות רווח · מחקר, בתי ספר, תוכניות עמיתים',
         title: 'מכון KDM',
-        lead: 'מכון שמצמיח את המורים ואת מנהלי בתי הספר שהחינוך הזה צריך.',
+        lead: 'הזרוע של KDM ללא מטרות רווח, לעבודה שמשרתת את הציבור: מחקר, בתי ספר חדשים ותוכניות עמיתים.',
         body: [
-          'בית ספר טוב כמו המורים שלו. המכון יכשיר וילווה מחנכים ומנהלים בחינוך יהודי קלאסי, בירושלים ומחוצה לה.',
-          'השם, התוכנית והמחזור הראשון עוד מתגבשים. רוצים להיות חלק מזה? כתבו לנו.',
+          'המכון נושא את השליחות. הוא חוקר את השאלות שהחינוך והחברה בישראל צריכים לענות עליהן, מקים בתי ספר חדשים כמו קדם ומפעיל תוכניות עמיתים לאנשים שיובילו אותם.',
+          'אתר משלו בדרך. רוצים לתמוך במכון או לקחת חלק בעבודה שלו? כתבו לנו.',
         ],
-        facts: [['סטטוס', 'בפיתוח']],
+        facts: [['זרוע', 'ללא מטרות רווח'], ['תחומים', 'מחקר, בתי ספר, תוכניות עמיתים, מלגות']],
       },
       ivri: {
         short: 'עברי',
@@ -262,7 +276,7 @@ export const COPY = {
     contact: {
       kicker: 'צרו קשר',
       title: 'כתבו לנו.',
-      body: 'לשיתופי פעולה, הרצאות, המכון או כל דבר אחר.',
+      body: 'כדי לעבוד איתנו, לתמוך במכון או לכל דבר אחר.',
       cta: 'שלחו מייל',
     },
     footer: { line: 'KDM · קדם · ירושלים', school: 'בית הספר קדם' },

@@ -11,7 +11,6 @@ cpSync('src/site.js', `${OUT}/site.js`);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (i) => String(i + 1).padStart(2, '0');
-const mark = readFileSync('public/mark.svg', 'utf8').replace('<svg ', '<svg aria-hidden="true" class="mark" ');
 
 function page(t, path, title, body, { dark = false } = {}) {
   const other = `/${t.other}${path}`;
@@ -29,13 +28,13 @@ function page(t, path, title, body, { dark = false } = {}) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Inter:wght@400;500;600&family=Bellefair&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="${dark ? 'is-dark' : ''}">
 <a class="skip" href="#main">${t.lang === 'he' ? 'דלגו לתוכן' : 'Skip to content'}</a>
 <header class="top">
-  <a class="logo" href="/${t.lang}/">${mark}<span class="logo__word">${t.brand}</span><span class="logo__sub">${esc(t.brandSub)}</span></a>
+  <a class="logo" href="/${t.lang}/"><span class="logo__word">${t.brand}</span><span class="logo__sub">${esc(t.brandSub)}</span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
   <nav id="nav" class="nav">
     <a href="/${t.lang}/#work">${esc(t.nav.work)}</a>
@@ -50,7 +49,7 @@ ${body}
 </main>
 <footer class="foot">
   <div class="foot__in">
-    <a class="logo logo--foot" href="/${t.lang}/">${mark}<span class="logo__word">${t.brand}</span></a>
+    <a class="logo logo--foot" href="/${t.lang}/"><span class="logo__word">${t.brand}</span></a>
     <p>${esc(t.footer.line)}</p>
     <ul>${VENTURES.map((k) => `<li><a href="/${t.lang}/${k}/">${esc(t.ventures[k].short)}</a></li>`).join('')}</ul>
     <p class="foot__small"><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · © ${new Date().getFullYear()} KDM</p>
@@ -98,6 +97,19 @@ function home(t) {
     <p class="hero__lead">${esc(t.home.lead)}</p>
   </div>
   <div class="hero__arch" aria-hidden="true"></div>
+</section>
+<section class="arms">
+  <div class="wrap">
+    <h2 class="section-title">${esc(t.home.arms.title)}</h2>
+    <div class="arms__grid">${t.home.arms.list.map((a) => `
+      <article class="arm reveal">
+        <p class="kicker">${esc(a.tag)}</p>
+        <h3 class="arm__name">${esc(a.name)}</h3>
+        <p class="arm__body">${esc(a.body)}</p>
+        <a class="link" href="${a.cta[1].startsWith('#') ? a.cta[1] : `/${t.lang}/${a.cta[1]}`}">${esc(a.cta[0])} <span class="arrow">→</span></a>
+      </article>`).join('')}
+    </div>
+  </div>
 </section>
 <section class="index" id="work">
   <div class="wrap">
