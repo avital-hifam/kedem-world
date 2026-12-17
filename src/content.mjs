@@ -16,7 +16,7 @@ export const WORK = [
   { key: 'ivri', img: '/img/work/ivri.webp', logo: '/img/logos/ivri.png', url: IVRI_URL },
   { key: 'toldot', img: '/img/work/toldot.svg' },
   { key: 'arc', img: null, url: ARC_URL }, // photo of the ARC pavilion to come from Avital
-  { key: 'stage', img: null }, // photo of Kisin and Adiri on stage to come from Avital
+  { key: 'stage', img: '/img/work/stage.webp' }, // Kisin and Adiri at Binyanei HaUma, 3 Dec 2026
 ];
 
 export const COPY = {

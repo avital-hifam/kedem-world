@@ -224,7 +224,7 @@ img { max-width: 100%; display: block; }
 
 /* venture page picture */
 .vfig { padding: clamp(40px, 6vw, 72px) 0 0; }
-.plate__mat--wide img { aspect-ratio: 16 / 7; }
+.plate__mat--wide img { aspect-ratio: 16 / 7; object-position: 50% 62%; }
 
 @media (max-width: 860px) {
   .manifesto__grid, .plate { grid-template-columns: 1fr; }
