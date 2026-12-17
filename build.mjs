@@ -1,6 +1,6 @@
 // Builds the static site into dist/{en,he}/… from src/content.mjs.
 import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
-import { COPY, VENTURES, CONTACT_EMAIL } from './src/content.mjs';
+import { COPY, VENTURES, WORK, CONTACT_EMAIL } from './src/content.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -11,6 +11,35 @@ cpSync('src/site.js', `${OUT}/site.js`);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (i) => String(i + 1).padStart(2, '0');
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const HEB = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'];
+const plateNo = (t, i) => (t.lang === 'he' ? HEB : ROMAN)[i];
+const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+// A picture in its mat, or a typographic plate while the photograph is on its way.
+const figure = (t, w, v, i) => w.img
+  ? `<img src="${w.img}" alt="${esc(v.title)}" loading="lazy" width="1600" height="1200">`
+  : `<div class="plate__type${v.short.length > 6 ? ' plate__type--long' : ''}" aria-hidden="true"><span>${esc(v.short)}</span></div>`;
+
+function plate(t, w, i) {
+  const v = t.ventures[w.key];
+  const href = `/${t.lang}/${w.key}/`;
+  return `
+<article class="plate${i % 2 ? ' plate--flip' : ''} reveal">
+  <a class="plate__fig" href="${href}" tabindex="-1" aria-hidden="true">
+    <span class="plate__mat">${figure(t, w, v, i)}</span>
+    <span class="plate__cap">${t.lang === 'he' ? 'לוח' : 'Plate'} ${plateNo(t, i)}</span>
+  </a>
+  <div class="plate__text">
+    <p class="plate__no">${plateNo(t, i)}</p>
+    ${w.logo ? `<img class="plate__logo" src="${w.logo}" alt="" aria-hidden="true">` : ''}
+    <h3 class="plate__name"><a href="${href}">${esc(v.short)}</a></h3>
+    <p class="plate__role">${esc(v.role)}</p>
+    <p class="plate__lead">${esc(v.plateLead || v.lead)}</p>
+    <p class="plate__links"><a class="link" href="${href}">${esc(t.home.work.all)} <span class="arrow">→</span></a>${w.url ? `<a class="plate__ext" href="${w.url}" rel="noopener">${host(w.url)} <span aria-hidden="true">↗</span></a>` : ''}</p>
+  </div>
+</article>`;
+}
 
 function page(t, path, title, body, { dark = false } = {}) {
   const other = `/${t.other}${path}`;
@@ -79,29 +108,37 @@ const eventCard = (e, big = false) => `
 </article>`;
 
 function home(t) {
-  const rows = VENTURES.map((k, i) => {
-    const v = t.ventures[k];
-    return `<li class="index__row reveal"><a href="/${t.lang}/${k}/">
-      <span class="index__n">${num(i)}</span>
-      <span class="index__name">${esc(v.short)}</span>
-      <span class="index__tag">${esc(v.tag)}</span>
-      <span class="index__lead">${esc(v.lead)}</span>
-      <span class="arrow">→</span></a></li>`;
-  }).join('');
-  const s = t.ventures.stage;
+  const h = t.home, m = h.manifesto;
   return page(t, '/', t.meta.title, `
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">${esc(t.home.kicker)}</p>
-    <h1 class="hero__title">${t.home.title.map((l, i) => `<span class="line${i ? ' line--accent' : ''}">${esc(l)}</span>`).join('')}</h1>
-    <p class="hero__lead">${esc(t.home.lead)}</p>
+    <p class="kicker">${esc(h.kicker)}</p>
+    <h1 class="hero__title">${h.title.map((l, i) => `<span class="line${i ? ' line--accent' : ''}">${esc(l)}</span>`).join('')}</h1>
+    <p class="epigraph"><span lang="he" dir="rtl">${esc(h.epigraph[0])}</span><span class="epigraph__src">${esc(h.epigraph[1])}</span></p>
   </div>
   <div class="hero__arch" aria-hidden="true"></div>
 </section>
+<section class="manifesto">
+  <div class="wrap manifesto__grid">
+    <p class="kicker kicker--light">${esc(m.kicker)}</p>
+    <div>
+      <p class="manifesto__open">${esc(m.open)}</p>
+      ${m.body.map((p) => `<p class="manifesto__p">${esc(p)}</p>`).join('')}
+      <p class="manifesto__creed">${esc(m.creed)}</p>
+    </div>
+  </div>
+</section>
+<section class="work" id="work">
+  <div class="wrap">
+    <p class="kicker">${esc(h.work.kicker)}</p>
+    <h2 class="display">${esc(h.work.title)}</h2>
+    <div class="plates">${WORK.map((w, i) => plate(t, w, i)).join('')}</div>
+  </div>
+</section>
 <section class="arms">
   <div class="wrap">
-    <h2 class="section-title">${esc(t.home.arms.title)}</h2>
-    <div class="arms__grid">${t.home.arms.list.map((a) => `
+    <h2 class="section-title">${esc(h.arms.title)}</h2>
+    <div class="arms__grid">${h.arms.list.map((a) => `
       <article class="arm reveal">
         <p class="kicker">${esc(a.tag)}</p>
         <h3 class="arm__name">${esc(a.name)}</h3>
@@ -111,30 +148,13 @@ function home(t) {
     </div>
   </div>
 </section>
-<section class="index" id="work">
-  <div class="wrap">
-    <h2 class="section-title">${esc(t.home.indexTitle)}</h2>
-    <ol class="index__list">${rows}</ol>
-  </div>
-</section>
-<section class="feature">
-  <div class="wrap feature__grid">
-    <div>
-      <p class="kicker kicker--light">${esc(t.home.featureKicker)}</p>
-      <h2 class="display">${esc(s.title)}</h2>
-      <p class="lead">${esc(s.lead)}</p>
-      <a class="btn btn--light" href="/${t.lang}/stage/">${esc(t.misc.more)} <span class="arrow">→</span></a>
-    </div>
-    ${eventCard(t.events[0], true)}
-  </div>
-</section>
 <section class="people-strip">
   <div class="wrap people-strip__grid">
-    <p class="kicker">${esc(t.home.peopleKicker)}</p>
+    <p class="kicker">${esc(h.peopleKicker)}</p>
     <div>
-      <h2 class="display display--sm">${esc(t.home.peopleTitle)}</h2>
-      <p class="lead">${esc(t.home.peopleBody)}</p>
-      <a class="link" href="/${t.lang}/people/">${esc(t.home.peopleCta)} <span class="arrow">→</span></a>
+      <h2 class="display display--sm">${esc(h.peopleTitle)}</h2>
+      <p class="lead">${esc(h.peopleBody)}</p>
+      <a class="link" href="/${t.lang}/people/">${esc(h.peopleCta)} <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -145,17 +165,19 @@ function venture(t, key) {
   const v = t.ventures[key];
   const i = VENTURES.indexOf(key);
   const next = VENTURES[(i + 1) % VENTURES.length];
+  const work = WORK.find((w) => w.key === key);
   const events = key === 'stage'
     ? `<section class="events"><div class="wrap"><h2 class="section-title">${esc(v.eventsTitle)}</h2>${t.events.map((e) => eventCard(e)).join('')}</div></section>`
     : '';
   return page(t, `/${key}/`, `${v.title} · KDM`, `
 <section class="vhero${key === 'stage' ? ' vhero--dark' : ''}">
   <div class="wrap">
-    <p class="kicker"><span class="index__n">${num(i)}</span> ${esc(v.tag)}</p>
+    <p class="kicker">${esc(v.tag)}</p>
     <h1 class="display display--xl">${esc(v.title)}</h1>
     <p class="hero__lead">${esc(v.lead)}</p>
   </div>
 </section>
+${work && work.img ? `<section class="vfig"><div class="wrap"><span class="plate__mat plate__mat--wide"><img src="${work.img}" alt="${esc(v.title)}" width="1600" height="1200"></span></div></section>` : ''}
 <section class="vbody">
   <div class="wrap vbody__grid">
     <div class="prose">${v.body.map((p) => `<p>${esc(p)}</p>`).join('')}

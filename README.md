@@ -19,3 +19,9 @@ The KDM umbrella site (Theo Landau and Avital Schreiber Levy): Kedem School, the
 - Contact address (now shalom@kdmjlm.org; switch to an @kedem.world address).
 - Ivri's description (taken from the school site; ivrifellows.com was down when this was written).
 - Adult-learning copy.
+
+## Portfolio (17 Dec 2026)
+The home page opens with the manifesto (no names), then five catalogue plates (`WORK` in src/content.mjs): Kedem School, Ivri, Toldot (working name), ARC, Bamat HaUma. The middle/high school page is gone.
+To add a photograph: put it in `public/img/work/<key>.webp` (4:3, ~1600 px) and set `img` on that entry; a logo goes in `public/img/logos/` (`logo`).
+Waiting for: the ARC pavilion photo, Kisin and Adiri on stage, logos for ARC, Toldot, and Bamat HaUma.
+Drafts: the manifesto, the Toldot and ARC copy, "Partner" for Ivri and ARC.

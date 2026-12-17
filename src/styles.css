@@ -180,3 +180,56 @@ img { max-width: 100%; display: block; }
 .arm__name { font: 500 clamp(30px, 3.4vw, 44px)/1.05 var(--display); letter-spacing: .02em; margin: 0 0 14px; color: var(--accent); }
 .arm__body { margin: 0 0 22px; font-size: 18px; max-width: 30em; }
 @media (max-width: 860px) { .arms__grid { grid-template-columns: 1fr; } }
+
+/* ---------- hero epigraph ---------- */
+.epigraph { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-top: 1px solid var(--rule); padding-top: 18px; max-width: 34em; }
+.epigraph span:first-child { font: 400 clamp(22px, 2.2vw, 30px)/1.3 var(--display); color: var(--ink); }
+.epigraph__src { font-size: 14px; color: var(--ink-2); font-style: italic; }
+
+/* ---------- manifesto (ink) ---------- */
+.manifesto { background: var(--night); color: var(--paper); padding: clamp(80px, 11vw, 160px) 0; }
+.manifesto__grid { display: grid; grid-template-columns: 1fr 3fr; gap: clamp(32px, 5vw, 80px); }
+.manifesto__open { font: 400 clamp(32px, 4.2vw, 58px)/1.12 var(--display); letter-spacing: -.01em; margin: 0 0 clamp(28px, 4vw, 48px); max-width: 18em; }
+:lang(he) .manifesto__open { letter-spacing: 0; line-height: 1.2; }
+.manifesto__p { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.65; color: #c9c1b2; max-width: 34em; margin: 0 0 22px; }
+.manifesto__creed { margin: clamp(32px, 4vw, 52px) 0 0; padding-top: 22px; border-top: 1px solid #3a3e4e; font: 400 clamp(20px, 2vw, 26px)/1.4 var(--display); color: var(--accent-2); max-width: 30em; }
+
+/* ---------- the work: catalogue plates ---------- */
+.work { padding: clamp(80px, 11vw, 150px) 0 clamp(40px, 6vw, 80px); }
+.plates { margin-top: clamp(40px, 6vw, 80px); }
+.plate { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--rule); }
+.plate--flip .plate__fig { order: 2; }
+.plate__fig { display: block; text-decoration: none; }
+.plate__mat { display: block; background: var(--paper-2); padding: clamp(12px, 1.6vw, 22px); }
+.plate__mat img, .plate__type { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; outline: 1px solid var(--ink); outline-offset: -1px;
+  filter: saturate(.82) contrast(1.03); transition: filter .6s ease; }
+.plate__fig:hover img { filter: none; }
+.plate__type { background: var(--night); position: relative; display: grid; place-items: center; filter: none; }
+.plate__type::before { content: ''; position: absolute; inset: 14px; border: 1px solid var(--accent-2); opacity: .7; }
+.plate__type::after { content: ''; position: absolute; inset: 20px; border: 1px solid #3a3e4e; }
+.plate__type span { font: 400 clamp(48px, 7vw, 104px)/1 var(--display); color: var(--paper); letter-spacing: .04em; text-align: center; padding: 0 12%; }
+:lang(he) .plate__type span { letter-spacing: 0; }
+.plate__cap { display: block; margin-top: 12px; font: italic 400 14px/1 var(--display); color: var(--ink-2); letter-spacing: .04em; }
+.plate__no { margin: 0 0 18px; font: italic 400 clamp(40px, 4.4vw, 60px)/1 var(--display); color: var(--accent-2); }
+.plate__logo { height: clamp(44px, 4.6vw, 60px); width: auto; margin: 0 0 18px; }
+.plate__name { font: 400 clamp(34px, 3.8vw, 54px)/1.05 var(--display); margin: 0 0 12px; letter-spacing: -.01em; }
+.plate__name a { text-decoration: none; }
+.plate__name a:hover { color: var(--accent); }
+.plate__role { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+:lang(he) .plate__role { letter-spacing: .02em; font-size: 14px; }
+.plate__lead { margin: 0 0 26px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 28em; }
+.plate__links { margin: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; }
+.plate__ext { font-size: 14px; color: var(--ink-2); text-decoration: none; letter-spacing: .04em; }
+.plate__ext:hover { color: var(--accent); }
+
+/* venture page picture */
+.vfig { padding: clamp(40px, 6vw, 72px) 0 0; }
+.plate__mat--wide img { aspect-ratio: 16 / 7; }
+
+@media (max-width: 860px) {
+  .manifesto__grid, .plate { grid-template-columns: 1fr; }
+  .plate--flip .plate__fig { order: 0; }
+  .plate { gap: 24px; }
+  .plate__no { font-size: 36px; margin-bottom: 10px; }
+}
+.plate__type--long span { font-size: clamp(36px, 4.4vw, 64px); }
