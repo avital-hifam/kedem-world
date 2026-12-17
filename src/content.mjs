@@ -15,7 +15,7 @@ export const WORK = [
   { key: 'school', img: '/img/work/school.webp', logo: '/img/logos/kedem.svg', url: SCHOOL_URL },
   { key: 'ivri', img: '/img/work/ivri.webp', logo: '/img/logos/ivri.png', url: IVRI_URL },
   { key: 'toldot', img: '/img/work/toldot.svg' },
-  { key: 'arc', img: '/img/work/arc.webp', url: ARC_URL, pos: '50% 30%' }, // ARC Conference 2026, London
+  { key: 'arc', img: '/img/work/arc.webp', url: ARC_URL, pos: '50% 30%' }, // placeholder: the ARC Conference 2026 hall; swap for the KDM pavilion once it exists
   { key: 'stage', img: '/img/work/stage.webp', pos: '50% 62%' }, // Kisin and Adiri at Binyanei HaUma, 3 Dec 2026
 ];
 
@@ -87,14 +87,14 @@ export const COPY = {
       },
       arc: {
         short: 'ARC',
-        role: 'Partner · The KDM pavilion',
+        role: 'Partner · A KDM pavilion, in the making',
         tag: 'Partner · Alliance for Responsible Citizenship',
         title: 'KDM at ARC',
-        lead: 'A KDM pavilion at ARC, the Alliance for Responsible Citizenship, bringing Israel’s builders into the conversation about the future of the West.',
+        lead: 'KDM is building a pavilion for ARC, the Alliance for Responsible Citizenship, to bring Israel’s builders into the conversation about the future of the West.',
         body: [
-          'ARC gathers thinkers, leaders, and builders from across the world to make the case for a confident, responsible West. KDM brings Israel into that room, with a pavilion built to show an Israel worth loving.',
+          'ARC gathers thinkers, leaders, and builders from across the world to make the case for a confident, responsible West. KDM is designing a pavilion to bring Israel into that room and show an Israel worth loving.',
         ],
-        facts: [['Event', 'ARC, Alliance for Responsible Citizenship'], ['Our role', 'The KDM pavilion']],
+        facts: [['Event', 'ARC, Alliance for Responsible Citizenship'], ['Our role', 'A KDM pavilion'], ['Status', 'In the making']],
         link: ['Visit ARC', ARC_URL],
       },
       institute: {
@@ -248,14 +248,14 @@ export const COPY = {
       },
       arc: {
         short: 'ARC',
-        role: 'שותפות · הביתן של KDM',
+        role: 'שותפות · ביתן של KDM, בהכנה',
         tag: 'שותפות · Alliance for Responsible Citizenship',
         title: 'KDM ב־ARC',
-        lead: 'הביתן של KDM ב־ARC, הכנס הבינלאומי של Alliance for Responsible Citizenship, שמכניס את הבונים של ישראל לשיחה על עתיד המערב.',
+        lead: 'KDM בונה ביתן לכנס ARC של Alliance for Responsible Citizenship, כדי להכניס את הבונים של ישראל לשיחה על עתיד המערב.',
         body: [
-          'ARC מכנס הוגים, מנהיגים ובונים מכל העולם סביב מערב בטוח בעצמו ואחראי. KDM מביאה את ישראל לחדר הזה, עם ביתן שנבנה כדי להראות ישראל שאפשר לאהוב.',
+          'ARC מכנס הוגים, מנהיגים ובונים מכל העולם סביב מערב בטוח בעצמו ואחראי. KDM מתכננת ביתן שיביא את ישראל לחדר הזה ויראה ישראל שאפשר לאהוב.',
         ],
-        facts: [['כנס', 'ARC, Alliance for Responsible Citizenship'], ['התפקיד שלנו', 'הביתן של KDM']],
+        facts: [['כנס', 'ARC, Alliance for Responsible Citizenship'], ['התפקיד שלנו', 'ביתן של KDM'], ['סטטוס', 'בהכנה']],
         link: ['לאתר ARC', ARC_URL],
       },
       institute: {
