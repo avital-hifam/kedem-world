@@ -15,8 +15,8 @@ export const WORK = [
   { key: 'school', img: '/img/work/school.webp', logo: '/img/logos/kedem.svg', url: SCHOOL_URL },
   { key: 'ivri', img: '/img/work/ivri.webp', logo: '/img/logos/ivri.png', url: IVRI_URL },
   { key: 'toldot', img: '/img/work/toldot.svg' },
-  { key: 'arc', img: null, url: ARC_URL }, // photo of the ARC pavilion to come from Avital
-  { key: 'stage', img: '/img/work/stage.webp' }, // Kisin and Adiri at Binyanei HaUma, 3 Dec 2026
+  { key: 'arc', img: '/img/work/arc.webp', url: ARC_URL, pos: '50% 30%' }, // ARC Conference 2026, London
+  { key: 'stage', img: '/img/work/stage.webp', pos: '50% 62%' }, // Kisin and Adiri at Binyanei HaUma, 3 Dec 2026
 ];
 
 export const COPY = {

@@ -177,7 +177,7 @@ function venture(t, key) {
     <p class="hero__lead">${esc(v.lead)}</p>
   </div>
 </section>
-${work && work.img ? `<section class="vfig"><div class="wrap"><span class="plate__mat plate__mat--wide"><img src="${work.img}" alt="${esc(v.title)}" width="1600" height="1200"></span></div></section>` : ''}
+${work && work.img ? `<section class="vfig"><div class="wrap"><span class="plate__mat plate__mat--wide"><img src="${work.img}" alt="${esc(v.title)}" width="1600" height="1200"${work.pos ? ` style="object-position: ${work.pos}"` : ''}></span></div></section>` : ''}
 <section class="vbody">
   <div class="wrap vbody__grid">
     <div class="prose">${v.body.map((p) => `<p>${esc(p)}</p>`).join('')}
