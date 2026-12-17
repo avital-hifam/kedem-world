@@ -1,0 +1,13 @@
+{
+  "name": "kedem-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "kedem.world — the KDM umbrella site (Hebrew and English)",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "dev": "node build.mjs && PORT=8090 node server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
