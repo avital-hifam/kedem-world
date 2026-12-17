@@ -1,6 +1,6 @@
 // Builds the static site into dist/{en,he}/… from src/content.mjs.
 import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
-import { COPY, VENTURES, WORK, CONTACT_EMAIL } from './src/content.mjs';
+import { COPY, VENTURES, WORK, CONTACT_EMAIL, EMAILS } from './src/content.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -81,7 +81,7 @@ ${body}
     <a class="logo logo--foot" href="/${t.lang}/"><span class="logo__word">${t.brand}</span></a>
     <p>${esc(t.footer.line)}</p>
     <ul>${VENTURES.map((k) => `<li><a href="/${t.lang}/${k}/">${esc(t.ventures[k].short)}</a></li>`).join('')}</ul>
-    <p class="foot__small"><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · © ${new Date().getFullYear()} KDM</p>
+    <p class="foot__small">${EMAILS.map((e) => `<a href="mailto:${e[2]}">${e[2]}</a>`).join(' · ')} · © ${new Date().getFullYear()} KDM</p>
   </div>
 </footer>
 <script src="/site.js" defer></script>
@@ -96,6 +96,7 @@ const contact = (t) => `
     <h2 class="display">${esc(t.contact.title)}</h2>
     <p class="lead">${esc(t.contact.body)}</p>
     <a class="btn" href="mailto:${CONTACT_EMAIL}">${esc(t.contact.cta)} <span class="arrow">→</span></a>
+    <ul class="contact__people">${EMAILS.map((e) => `<li><span>${esc(t.lang === 'he' ? e[1] : e[0])}</span> <a href="mailto:${e[2]}" dir="ltr">${e[2]}</a></li>`).join('')}</ul>
   </div>
 </section>`;
 

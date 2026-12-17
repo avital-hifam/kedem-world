@@ -4,7 +4,8 @@
 export const SCHOOL_URL = 'https://www.kdmjlm.org';
 export const IVRI_URL = 'https://www.ivrifellows.com';
 export const ARC_URL = 'https://www.arcforum.com';
-export const CONTACT_EMAIL = 'shalom@kdmjlm.org'; // DRAFT: switch to an @kedem.world address once it exists
+export const EMAILS = [['Theo Landau', 'תיאו לנדאו', 'theo@kedem.world'], ['Avital Schreiber Levy', 'אביטל שרייבר לוי', 'avital@kedem.world']];
+export const CONTACT_EMAIL = EMAILS.map((e) => e[2]).join(','); // one button writes to both
 
 // Page order is the order in the menu and on the home index.
 export const VENTURES = ['school', 'ivri', 'toldot', 'arc', 'stage', 'institute', 'learning'];

@@ -16,7 +16,7 @@ The KDM umbrella site (Theo Landau and Avital Schreiber Levy): Kedem School, the
 - Titles for Theo and Avital on KDM (now "Founder" / "מייסד/ת").
 - The Institute's name and description.
 - How we describe the ICC role ("KDM runs its programming as consultants to the ICC").
-- Contact address (now shalom@kdmjlm.org; switch to an @kedem.world address).
+- Contact address (now theo@kedem.world and avital@kedem.world; switch to an @kedem.world address).
 - Ivri's description (taken from the school site; ivrifellows.com was down when this was written).
 - Adult-learning copy.
 
