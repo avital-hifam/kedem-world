@@ -181,31 +181,87 @@ const opening = (title, lead) => `<section class="wrap opening"><h1>${esc(title)
 // ---------- pages ----------
 
 function home(t) {
-  const h = t.home, art = t.ideas.articles[0];
-  const cover = `<div class="cover">
+  const h = t.home, hero = h.hero, v = t.ventures, he = t.lang === 'he';
+  const sc = v.school, iv = v.ivri, st = v.bama, two = v.two, f = h.founders;
+  const tight = `/brand/${he ? 'hebrew' : 'latin'}-ivory-tight.svg`;
+  // Cover: an exhibition poster. Statement and call to action in the first view; the wordmark as the building, cut by the page.
+  const cover = `<div class="poster">
   %HEADER%
-  <section class="wrap cover__body">
-    <p class="cover__kicker">${esc(h.kicker)}</p>
-    <h1 class="cover__title">${t.tagline.map((l) => `<span>${esc(l)}</span>`).join('')}</h1>
+  <section class="wrap poster__body">
+    <p class="poster__kicker">${esc(hero.kicker)}</p>
+    <h1 class="poster__title">${hero.title.map((l) => `<span>${esc(l)}</span>`).join('')}</h1>
+    <div class="poster__side">
+      <p class="poster__lede">${esc(hero.lede)}</p>
+      <p class="actions"><a class="btn btn--ivory" href="#work">${esc(hero.cta)} <span class="arrow" aria-hidden="true">↓</span></a><a class="link link--ivory" href="${href(t, 'contact')}">${esc(hero.cta2)} ${ARR}</a></p>
+    </div>
   </section>
-  <img class="cover__mark" src="${mark(t, 'ivory')}" alt="" aria-hidden="true" width="384" height="150">
-  <p class="wrap cover__note">${esc(h.note)}</p>
+  <div class="poster__mark" aria-hidden="true"><img src="${tight}" alt="" width="${he ? 283 : 334}" height="${he ? 130 : 100}"></div>
 </div>`;
+  const num = (n) => `<span class="ed__num" aria-hidden="true">${he ? ['א', 'ב', 'ג'][n - 1] : `0${n}`}</span>`;
+  const factsLine = (a) => `<p class="ed__facts">${a.map((x) => `<span>${esc(x)}</span>`).join('')}</p>`;
   return page(t, '/', t.meta.title, `
-<section class="intro"><div class="wrap split">
-  <p class="label">${esc(h.introLabel)}</p>
-  <div>
-    <p class="intro__text">${esc(h.intro)}</p>
-    <p class="actions"><a class="btn" href="${href(t, 'work')}">${esc(h.cta)} ${ARR}</a><a class="link" href="${href(t, 'people')}">${esc(h.about)}</a></p>
+<section id="work" class="work" aria-labelledby="work-title" tabindex="-1">
+  <div class="wrap work__head"><h2 id="work-title" class="label-lg">${esc(h.workLabel)}</h2><a class="link" href="${href(t, 'work')}">${esc(h.workAllLink)} ${ARR}</a></div>
+
+  <article class="ed ed--school">
+    <figure class="ed__photo"><img src="/img/work/school.webp" alt="${esc(sc.photoAlt)}" width="1600" height="1200" loading="lazy"><figcaption class="caption">${esc(h.schoolCap)}</figcaption></figure>
+    <div class="ed__school-field" aria-hidden="true"><img src="/img/fields/school.svg" alt="" width="304" height="528"></div>
+    <div class="ed__text">
+      ${num(1)}
+      <p class="ed__rel">${esc(sc.relation)}</p>
+      <h3 class="ed__name"><a href="${href(t, SLUG.school)}">${esc(sc.name)}</a></h3>
+      <p class="ed__say">${esc(sc.say)}</p>
+      ${factsLine(sc.short)}
+      <p class="actions"><a class="btn" href="${FIELDS.school.url}" target="_blank" rel="noopener">${esc(sc.link)} ${OUTA}</a><a class="link" href="${href(t, SLUG.school)}">${esc(t.work.more)} ${ARR}</a></p>
+      <p class="fine">${esc(sc.note)}</p>
+    </div>
+  </article>
+
+  <article class="ed ed--ivri">
+    <div class="wrap ed--ivri__in">
+      <div class="ed__aside">
+        ${num(2)}
+        <img class="ed__ivrimark" src="/img/fields/ivri.webp" alt="${esc(iv.fieldAlt)}" width="900" height="604" loading="lazy">
+      </div>
+      <div class="ed__main">
+        <p class="ed__rel">${esc(iv.relation)}</p>
+        <h3 class="ed__name"><a href="${href(t, SLUG.ivri)}">${esc(iv.name)}</a></h3>
+        <p class="ed__lines">${iv.lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</p>
+        ${factsLine(iv.short)}
+        <p class="actions"><a class="btn btn--ink" href="${FIELDS.ivri.url}" target="_blank" rel="noopener">${esc(iv.link)} ${OUTA}</a><a class="link link--ink" href="${href(t, SLUG.ivri)}">${esc(t.work.more)} ${ARR}</a></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="ed ed--stage">
+    <figure class="ed__wide"><img src="/img/work/stage.webp" alt="${esc(st.photoAlt)}" width="1600" height="1200" loading="lazy"></figure>
+    <div class="wrap ed__under">
+      <div>${num(3)}<p class="ed__rel">${esc(st.meta)}</p><h3 class="ed__name"><a href="${href(t, SLUG.bama)}">${nm(t, st.name)}</a></h3></div>
+      <div><p class="ed__say">${esc(st.lead)}</p><p class="caption">${esc(h.stageCap)}</p><p class="actions"><a class="link" href="${href(t, SLUG.bama)}">${esc(t.work.more)} ${ARR}</a></p></div>
+    </div>
+  </article>
+
+  <div class="wrap index">
+    <div class="index__row"><p class="label">${esc(h.indexDev)}</p><p><a class="index__name" href="${href(t, SLUG.two)}">${esc(two.name)}</a> <span class="index__desc">${esc(two.line)} ${esc(two.meta)}.</span></p></div>
+    <div class="index__row"><p class="label">${esc(h.alsoLabel)}</p><p>${ALSO.map((k) => `<a class="index__name" href="${href(t, SLUG[k])}">${nm(t, v[k].name)}</a>`).join('<span class="index__sep" aria-hidden="true">·</span>')}</p></div>
   </div>
-</div></section>
-<section class="wrap pf" aria-labelledby="pf-title">
-  <div class="pf__head">
-    <h2 class="pf__title" id="pf-title">${h.pfTitle.map(esc).join('<br>')}</h2>
-    <p class="pf__intro">${esc(h.pfIntro)}</p>
-  </div>
-  ${portfolio(t)}
 </section>
+
+<section class="founders" aria-labelledby="fd-title">
+  <div class="wrap founders__in">
+    <div class="founders__story">
+      <p class="label">${esc(f.label)}</p>
+      <h2 id="fd-title" class="founders__title">${esc(f.title)}</h2>
+      <p class="founders__text">${esc(f.story)}</p>
+      <p class="actions"><a class="link" href="${href(t, 'people')}">${esc(f.more)} ${ARR}</a></p>
+    </div>
+    ${f.people.map((p, i) => `<figure class="founder founder--${i + 1}">
+      <img src="/img/people/${p.key}.webp" alt="${esc(p.alt)}" width="${p.key === 'theo' ? 296 : 250}" height="${p.key === 'theo' ? 370 : 312}" loading="lazy">
+      <figcaption><span class="founder__name">${esc(p.name)}</span><span class="founder__role">${esc(p.role)}</span><span class="founder__bio">${esc(p.short)}</span></figcaption>
+    </figure>`).join('')}
+  </div>
+</section>
+
 <section class="manifesto" aria-labelledby="mf-title">
   <div class="wrap split">
     <p class="label">${esc(h.manifestoLabel)}</p>
@@ -216,14 +272,6 @@ function home(t) {
     </div>
   </div>
   <div class="mosaic" aria-hidden="true"></div>
-</section>
-<figure class="band">
-  <img src="/img/photos/team-talks.webp" alt="${esc(h.photoAlt)}" width="1800" height="1350" loading="lazy">
-  <figcaption class="wrap caption">${esc(h.photoCap)}</figcaption>
-</figure>
-<section class="wrap journal-teaser" aria-labelledby="jr-title">
-  <div class="journal-teaser__head"><h2 id="jr-title">${esc(h.ideasTitle)}</h2><a class="link" href="${href(t, 'ideas')}">${esc(t.ideas.back)} ${ARR}</a></div>
-  ${entry(t, art, 'h3')}
 </section>`, { cover });
 }
 

@@ -70,6 +70,28 @@ export const COPY = {
       creedOpen: 'Israel has built a state, an army, and an economy the world envies. The next task is culture.', // DRAFT
       creedBody: 'Kedem is Hebrew for what came first, and its root points forward. We take the oldest and best of Jewish and Western civilization and build with it, to one standard: everything that bears the name should feel built, not branded.', // DRAFT
       ideasTitle: 'Ideas.',
+      hero: {
+        kicker: 'Ancient wisdom. Future builders.',
+        title: ['We build', 'cultural institutions.'],
+        lede: 'KDM is an independent firm in Jerusalem. We found schools, fellowships, and public stages, and we build them with partners. Our nonprofit, KDM Institute, carries the research and the public work.',
+        cta: 'See the work',
+        cta2: 'Build with us',
+      },
+      workLabel: 'The work',
+      workAllLink: 'All of the work',
+      indexDev: 'In development',
+      stageCap: 'Konstantin Kisin in conversation with Yonatan Adiri, Binyanei HaUma, Jerusalem, 3 December 2026. Documentary photograph.',
+      schoolCap: 'Reading the Greek myths. Documentary photograph, Jerusalem.',
+      founders: {
+        label: 'The founders',
+        title: 'Who builds KDM.',
+        story: 'KDM began with a school. In 2026 Theo Landau and Avital Schreiber Levy set out to found Kedem, a Jewish classical school in Jerusalem. The work showed them how much more needed building: fellowships for young leaders, public stages for serious argument, learning for adults. KDM is the firm they founded to build it.',
+        more: 'More about the founders',
+        people: [
+          { key: 'theo', name: 'Theo Landau', role: 'Founder', short: 'Has spent his career founding schools and programs: Tohu Academy, the Amichai school in Tel Aviv, Moonshots, and IVRI Fellows. MA in educational leadership, Harvard.', alt: 'Theo Landau' },
+          { key: 'avital', name: 'Avital Schreiber Levy', role: 'Founder', short: 'A Bezalel-trained designer and strategist. She founded Hi Fam in 2014 and has since worked with thousands of parents around the world. Author of Reclaim Play.', alt: 'Avital Schreiber Levy' },
+        ],
+      },
     },
     work: {
       title: 'The work.',
@@ -284,6 +306,28 @@ export const COPY = {
       creedOpen: 'ישראל בנתה מדינה, צבא וכלכלה שהעולם מקנא בהם. המשימה הבאה היא תרבות.', // DRAFT
       creedBody: '״קדם״ הוא מה שהיה ראשון, ומאותו שורש באה גם ה״קדימה״. אנחנו לוקחים את המיטב של הציוויליזציה היהודית והמערבית ובונים איתו, ומחזיקים בסטנדרט אחד: כל מה שנושא את השם צריך להרגיש בנוי, לא ממותג.', // DRAFT
       ideasTitle: 'רעיונות.',
+      hero: {
+        kicker: 'חכמה עתיקה. בוני העתיד.',
+        title: ['אנחנו בונים', 'מוסדות תרבות.'],
+        lede: 'KDM היא חברה עצמאית בירושלים. אנחנו מקימים בתי ספר, תוכניות עמיתים ובמות ציבוריות, ובונים אותם יחד עם שותפים. מכון KDM, הזרוע ללא מטרות רווח שלנו, אחראי על המחקר ועל העשייה הציבורית.',
+        cta: 'לעשייה שלנו',
+        cta2: 'לבנות איתנו',
+      },
+      workLabel: 'העשייה',
+      workAllLink: 'לכל העשייה',
+      indexDev: 'בפיתוח',
+      stageCap: 'קונסטנטין קיסין בשיחה עם יונתן אדירי, בנייני האומה, ירושלים, 3 בדצמבר 2026. צילום תיעודי.',
+      schoolCap: 'קוראים מיתולוגיה יוונית. צילום תיעודי, ירושלים.',
+      founders: {
+        label: 'המייסדים',
+        title: 'מי בונה את KDM.',
+        story: 'KDM התחילה מבית ספר. ב־2026 יצאו תיאו לנדאו ואביטל שרייבר לוי להקים את קדם, בית ספר יהודי קלאסי בירושלים. תוך כדי העבודה התברר להם כמה עוד צריך לבנות: תוכניות עמיתים למנהיגים צעירים, במות ציבוריות לוויכוח רציני, לימוד למבוגרים. KDM היא החברה שהקימו כדי לבנות את כל זה.',
+        more: 'עוד על המייסדים',
+        people: [
+          { key: 'theo', name: 'תיאו לנדאו', role: 'מייסד', short: 'את דרכו המקצועית הקדיש להקמת בתי ספר ותוכניות: אקדמיית תוהו, בית הספר עמיחי בתל אביב, Moonshots ו״עמיתי עברי״. תואר שני במנהיגות חינוכית, הרווארד.', alt: 'תיאו לנדאו' },
+          { key: 'avital', name: 'אביטל שרייבר לוי', role: 'מייסדת', short: 'מעצבת ואסטרטגית, בוגרת בצלאל. ב־2014 הקימה את Hi\u00a0Fam, ומאז ליוותה אלפי הורים ברחבי העולם. כתבה את Reclaim Play.', alt: 'אביטל שרייבר לוי' },
+        ],
+      },
     },
     work: {
       title: 'העשייה.',

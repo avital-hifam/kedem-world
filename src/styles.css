@@ -148,7 +148,7 @@ a:hover > .arrow:not(.arrow--out) { transform: translateX(4px); }
 .also a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- the cobalt manifesto ---------- */
-.manifesto { background: var(--cobalt); color: var(--ivory); padding-top: clamp(88px, 10vw, 170px); }
+.manifesto { background: var(--cobalt); color: var(--ivory); padding-top: clamp(72px, 8vw, 132px); }
 .manifesto .label { color: var(--ivory); opacity: .8; }
 .manifesto__creed { font-size: clamp(50px, 7.4vw, 124px); line-height: .98; letter-spacing: -.035em; }
 .manifesto__creed span { display: inline; }
@@ -157,7 +157,7 @@ a:hover > .arrow:not(.arrow--out) { transform: translateX(4px); }
 [dir=rtl] .manifesto__open { line-height: 1.36; }
 .manifesto__body { max-width: 720px; margin-top: 26px; font-size: clamp(18px, 1.4vw, 21px); }
 /* the Mosaic: cobalt dissolving into ivory, one band, full width */
-.mosaic { height: clamp(72px, 8vw, 120px); margin-top: clamp(88px, 10vw, 160px); background: url('/brand/mosaic.svg') 0 0 / auto 100% repeat-x; }
+.mosaic { height: clamp(72px, 8vw, 120px); margin-top: clamp(64px, 7vw, 112px); background: url('/brand/mosaic.svg') 0 0 / auto 100% repeat-x; }
 
 /* ---------- photographs ---------- */
 .band { padding-block: clamp(56px, 7vw, 110px) 0; }
@@ -300,3 +300,124 @@ a:hover > .arrow:not(.arrow--out) { transform: translateX(4px); }
   .btn { padding: 14px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+
+/* =====================================================================
+   Next iteration (study, 18 Dec 2026): the poster cover, the editorial sequence, the founders.
+   ===================================================================== */
+.btn--ivory { background: var(--ivory); color: var(--cobalt); border-color: var(--ivory); }
+.btn--ivory:hover { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.btn--ink { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+.btn--ink:hover { background: none; color: var(--ink); }
+.link--ivory { color: var(--ivory); }
+.link--ink { color: var(--ink); }
+
+/* the poster: statement, lede and action in the first view; the wordmark stands on the bottom edge like a building */
+.poster { position: relative; overflow: hidden; background: var(--cobalt); color: var(--ivory); display: flex; flex-direction: column; }
+.poster__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-items: end; padding-top: clamp(28px, 5vh, 64px); }
+.poster__kicker { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; font-size: 17px; }
+.poster__kicker::before { content: ''; flex: none; width: 44px; height: 3px; background: var(--ochre); }
+.poster__title { grid-column: 1 / span 8; font-size: clamp(52px, 7vw, 120px); line-height: .96; letter-spacing: -.035em; margin-top: clamp(18px, 3vh, 30px); }
+.poster__title span { display: block; }
+[dir=rtl] .poster__title { font-size: clamp(56px, 7.6vw, 128px); letter-spacing: 0; line-height: 1.04; font-weight: 500; }
+.poster__side { grid-column: 9 / span 4; padding-bottom: .6em; }
+.poster__lede { font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; max-width: 38ch; }
+.poster .actions { margin-top: 26px; gap: 16px 26px; }
+.poster__mark { padding-top: clamp(40px, 6vw, 88px); width: min(1520px, 100%); margin-inline: auto; padding-inline: var(--gut); }
+.poster__mark img { width: 100%; margin-bottom: -9%; } /* the letters stand on the page's lower edge, cut at the base */
+[dir=rtl] .poster__mark img { width: 74%; margin-bottom: -17%; } /* קדם is taller (the ק descends): smaller, and cut deeper */
+
+/* the work: one editorial sequence */
+.work { padding-top: clamp(56px, 5.5vw, 88px); }
+.work:focus { outline: none; }
+.work__head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.label-lg { font-family: var(--sans); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.ed__num { display: block; font-family: var(--serif); font-size: 20px; color: var(--cobalt); margin-bottom: 14px; }
+.ed__rel { font-size: var(--t-small); font-weight: 600; color: var(--cobalt); }
+.ed__name { font-size: var(--t-h3); letter-spacing: -.025em; margin-top: 8px; }
+[dir=rtl] .ed__name { letter-spacing: 0; }
+.ed__name a { text-decoration: none; }
+.ed__name a:hover { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.ed__say { font-family: var(--serif); font-size: var(--t-lead); line-height: 1.35; margin-top: 18px; }
+.ed__facts { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: var(--t-small); }
+.ed__facts span:not(:last-child)::after { content: '·'; margin-inline: 10px; opacity: .6; }
+.ed .actions { margin-top: 28px; }
+
+/* 01 the school: a tall photograph bleeding off the edge; the school's own blue and emblem cut into its corner */
+.ed--school { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); width: min(1520px, 100%); margin-inline: auto; padding: clamp(40px, 5vw, 80px) var(--gut) clamp(56px, 6vw, 96px); align-items: end; }
+.ed--school .ed__photo { grid-column: 1 / span 7; grid-row: 1; margin-inline-start: calc(-1 * var(--gut)); }
+.ed--school .ed__photo img { width: 100%; aspect-ratio: 5 / 4.6; object-fit: cover; object-position: 50% 36%; }
+.ed--school .ed__photo .caption { padding-inline-start: var(--gut); }
+.ed__school-field { grid-column: 7 / span 2; grid-row: 1; align-self: start; margin-top: clamp(40px, 6vw, 90px); background: var(--school); aspect-ratio: 3 / 4; display: grid; place-items: center; z-index: 1; }
+.ed__school-field img { width: 46%; }
+.ed--school .ed__text { grid-column: 9 / span 4; grid-row: 1; padding-bottom: 36px; }
+
+/* 02 Ivri: its own pale teal, full width; its mark small, as a signature; the words carry the page */
+.ed--ivri { background: var(--ivri); color: var(--ink); padding-block: clamp(56px, 6vw, 96px); }
+.ed--ivri__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.ed__aside { grid-column: 1 / span 3; }
+.ed__aside .ed__num { color: var(--ink); }
+.ed__ivrimark { width: min(190px, 100%); mix-blend-mode: multiply; }
+.ed__main { grid-column: 5 / span 8; }
+.ed--ivri .ed__rel { color: var(--ink); }
+.ed__lines { font-family: var(--serif); font-size: clamp(28px, 3vw, 46px); line-height: 1.22; letter-spacing: -.01em; margin-top: 24px; max-width: 24ch; }
+[dir=rtl] .ed__lines { letter-spacing: 0; line-height: 1.32; }
+.ed--ivri .ed__facts { border-color: rgba(21, 23, 31, .25); }
+
+/* 03 Stage of the Nation: the evening itself, nearly full width */
+.ed--stage { padding-top: 0; }
+.ed__wide img { width: 100%; height: clamp(300px, 42vw, 680px); object-fit: cover; object-position: 50% 60%; }
+.ed__under { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(24px, 5vw, 96px); padding-top: clamp(28px, 3vw, 44px); }
+.ed--stage .ed__say { margin-top: 0; max-width: 32ch; }
+
+/* the rest, as an index: quiet, one line each */
+.index { padding-block: clamp(48px, 5vw, 80px) clamp(64px, 6vw, 104px); }
+.index__row { display: grid; grid-template-columns: 3fr 9fr; gap: 32px; padding-block: 22px; border-top: 1px solid var(--rule); align-items: baseline; }
+.index__row:last-child { border-bottom: 1px solid var(--rule); }
+.index__name { font-family: var(--serif); font-size: clamp(24px, 2vw, 32px); color: var(--cobalt); text-decoration: none; }
+.index__name:hover { text-decoration: underline; text-underline-offset: 6px; }
+.index__desc { color: var(--muted); margin-inline-start: 12px; }
+.index__sep { margin-inline: 16px; color: var(--muted); }
+
+/* the founders: a story and two people, set on stone */
+.founders { background: var(--stone); padding-block: clamp(64px, 7vw, 120px); }
+.founders__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); align-items: start; }
+.founders__story { grid-column: 1 / span 5; }
+.founders__title { font-size: var(--t-h3); color: var(--cobalt); letter-spacing: -.025em; margin-top: 14px; }
+[dir=rtl] .founders__title { letter-spacing: 0; }
+.founders__text { font-family: var(--serif); font-size: clamp(21px, 1.7vw, 26px); line-height: 1.45; margin-top: 26px; }
+.founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.04); }
+.founder--1 { grid-column: 7 / span 3; }
+.founder--2 { grid-column: 10 / span 3; margin-top: clamp(64px, 9vw, 150px); }
+.founder figcaption { display: flex; flex-direction: column; margin-top: 16px; }
+.founder__name { font-family: var(--serif); font-size: clamp(24px, 2vw, 30px); line-height: 1.15; }
+.founder__role { font-size: var(--t-small); font-weight: 600; color: var(--cobalt); margin-top: 4px; }
+.founder__bio { font-size: var(--t-small); line-height: 1.55; margin-top: 10px; }
+
+@media (max-width: 1100px) {
+  .poster__title { grid-column: 1 / -1; }
+  .poster__side { grid-column: 1 / span 9; padding-top: 24px; }
+  .ed__aside { grid-column: 1 / span 2; }
+  .ed__main { grid-column: 3 / span 10; }
+}
+@media (max-width: 820px) {
+  .poster { min-height: 0; }
+  .poster__side { grid-column: 1 / -1; }
+  .poster__mark img { margin-bottom: -10%; }
+  [dir=rtl] .poster__mark img { width: 86%; margin-bottom: -19%; }
+  .ed--school { display: block; padding-top: 32px; }
+  .ed--school .ed__photo { margin-inline: calc(-1 * var(--gut)); }
+  .ed--school .ed__photo img { aspect-ratio: 4 / 4.2; }
+  .ed__school-field { width: 92px; margin: -64px 0 0 auto; position: relative; }
+  [dir=rtl] .ed__school-field { margin: -64px auto 0 0; }
+  .ed--school .ed__text { padding: 8px 0 0; }
+  .ed--ivri__in, .founders__in { display: block; }
+  .ed__ivrimark { width: 130px; margin-top: 4px; }
+  .ed__main { margin-top: 28px; }
+  .ed__under { grid-template-columns: 1fr; }
+  .index__row { grid-template-columns: 1fr; gap: 6px; }
+  .index__desc { display: block; margin: 6px 0 0; }
+  .founders__in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .founders__story { grid-column: 1 / -1; margin-bottom: 40px; }
+  .founder--1 { grid-column: 1; }
+  .founder--2 { grid-column: 2; margin-top: 48px; }
+}
