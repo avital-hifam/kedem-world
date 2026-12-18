@@ -1,15 +1,13 @@
-// Menu toggle + reveal-on-scroll. Nothing else.
-const btn = document.querySelector('.menu-btn');
-btn?.addEventListener('click', () => {
-  const open = document.body.classList.toggle('menu-open');
+// The mobile menu. Nothing else.
+const btn = document.querySelector('.menu');
+const nav = document.getElementById('mobile-nav');
+const setOpen = (open) => {
+  nav.hidden = !open;
   btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = open ? btn.dataset.close : btn.dataset.open;
+};
+btn?.addEventListener('click', () => setOpen(nav.hidden));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav && !nav.hidden) { setOpen(false); btn.focus(); }
 });
-document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
-
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('js-reveal');
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-}
+matchMedia('(min-width: 761px)').addEventListener('change', (m) => { if (m.matches && nav) setOpen(false); });

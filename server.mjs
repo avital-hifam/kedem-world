@@ -22,6 +22,10 @@ createServer(async (req, res) => {
   }
   if (url.pathname === '/health') { res.writeHead(200); return res.end('ok'); }
 
+  // Old addresses from the first version of the site.
+  const moved = url.pathname.replace(/^\/(en|he)\/(toldot|stage|people)(\/|$)/, (m, l, k, end) => k === 'people' ? m : `/${l}/${k === 'toldot' ? '2pt1' : 'bama'}${end || '/'}`);
+  if (moved !== url.pathname) { res.writeHead(301, { Location: moved }); return res.end(); }
+
   // "/" → the visitor's language (Hebrew if their browser prefers it).
   if (url.pathname === '/') {
     const he = /^he|,\s*he/i.test(req.headers['accept-language'] || '');
