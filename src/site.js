@@ -10,4 +10,4 @@ btn?.addEventListener('click', () => setOpen(nav.hidden));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav && !nav.hidden) { setOpen(false); btn.focus(); }
 });
-matchMedia('(min-width: 761px)').addEventListener('change', (m) => { if (m.matches && nav) setOpen(false); });
+matchMedia('(min-width: 821px)').addEventListener('change', (m) => { if (m.matches && nav) setOpen(false); });
