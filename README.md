@@ -1,6 +1,6 @@
 # kedem.world
 
-The KDM umbrella site (Theo Landau and Avital Schreiber Levy): Kedem School, Ivri, 2.1, BAMA at the ICC Jerusalem, the KDM Institute, KDM at ARC, and adult learning. Hebrew and English.
+The KDM umbrella site (Theo Landau and Avital Schreiber Levy): Kedem School, Ivri, 2.1, Stage of the Nation (Bamat HaUma) at the ICC Jerusalem, the KDM Institute, KDM at ARC, and adult learning. Hebrew and English.
 
 - All copy: `src/content.mjs` (both languages side by side). Look: `src/styles.css`.
 - `npm run dev` builds and serves on :8090. `npm start` (Railway) builds and serves on `$PORT`.
@@ -34,4 +34,4 @@ Built from the KDM design handoff (board 04 + brand files): cobalt #2445C4, ivor
 - Adult-learning copy.
 
 ## Portfolio
-Four on home and /work (`PORTFOLIO`): Kedem School, Ivri, 2.1 (was Toldot), BAMA (Bamat HaUma). Under “Also at KDM” (`ALSO`): KDM Institute, KDM at ARC, Adult learning. Photographs on venture pages: `photo` in `FIELDS`.
+Four on home and /work (`PORTFOLIO`): Kedem School, Ivri, 2.1 (was Toldot), Stage of the Nation / במת האומה (Bamat HaUma; was BAMA). Under “Also at KDM” (`ALSO`): KDM Institute, KDM at ARC, Adult learning. Photographs on venture pages: `photo` in `FIELDS`.

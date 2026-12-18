@@ -23,7 +23,7 @@ export const FIELDS = {
   school: { kind: 'school', url: SCHOOL_URL, photo: { src: '/img/work/school.webp', w: 1600, h: 1200, pos: '50% 40%' } },
   ivri: { kind: 'ivri', url: IVRI_URL },
   two: { kind: 'word', tone: 'stone', word: ['2.1', '2.1'] },
-  bama: { kind: 'word', tone: 'ink', word: ['BAMA', 'במה'], photo: { src: '/img/work/stage.webp', w: 1600, h: 1200, pos: '50% 62%' } },
+  bama: { kind: 'word', tone: 'ink', word: ['Stage of the Nation', 'במת האומה'], photo: { src: '/img/work/stage.webp', w: 1600, h: 1200, pos: '50% 62%' } },
   institute: { kind: 'word', tone: 'stone', word: ['KDM Institute', 'מכון KDM'] },
   arc: { kind: 'word', tone: 'stone', word: ['ARC', 'ARC'], url: ARC_URL, photo: { src: '/img/work/arc.webp', w: 1422, h: 1067, pos: '50% 30%' } },
   learning: { kind: 'word', tone: 'stone', word: ['Adult learning', 'לימוד למבוגרים'] },
@@ -134,7 +134,7 @@ export const COPY = {
         facts: [['Arm', 'KDM Institute'], ['Field', 'Family and demography'], ['Status', 'In development']],
       },
       bama: {
-        name: 'BAMA',
+        name: 'Stage of the Nation',
         relation: 'KDM initiative · Identity in development',
         meta: 'Programmed by KDM · identity in development',
         blurb: 'Public evenings of ideas at Binyanei HaUma. Most recently: Konstantin Kisin in conversation with Yonatan Adiri, 3 December 2026.',
@@ -142,7 +142,7 @@ export const COPY = {
         tag: 'Public program · Binyanei HaUma, Jerusalem',
         lead: 'Big ideas, live, on the stage of Binyanei HaUma (the ICC Jerusalem).',
         body: [
-          'BAMA (Bamat HaUma) is the public program of the ICC Jerusalem. KDM runs its programming as consultants to the ICC: we choose the speakers, shape the conversations, and bring Jerusalem audiences face to face with the thinkers shaping the debate about Israel and the West.',
+          'Stage of the Nation (Bamat HaUma) is the public program of the ICC Jerusalem. KDM runs its programming as consultants to the ICC: we choose the speakers, shape the conversations, and bring Jerusalem audiences face to face with the thinkers shaping the debate about Israel and the West.',
         ],
         facts: [['Venue', 'ICC Jerusalem (Binyanei HaUma)'], ['Our role', 'Programming']],
         photoAlt: 'Konstantin Kisin and Yonatan Adiri on stage at Binyanei HaUma, 3 December 2026',
@@ -192,7 +192,7 @@ export const COPY = {
         title: 'Konstantin Kisin',
         sub: 'Where Do We Go From Here?',
         body: 'Konstantin Kisin, the Soviet-born British satirist, author, and social commentator, in conversation with entrepreneur Yonatan Adiri, on AI, the challenges facing Western society, and Israel’s place in a changing world. His first appearance in Israel. In English.',
-        place: 'BAMA · ICC Jerusalem',
+        place: 'Stage of the Nation · ICC Jerusalem',
       },
     ],
     ideas: {
@@ -348,7 +348,7 @@ export const COPY = {
         facts: [['זרוע', 'מכון KDM'], ['תחום', 'משפחה ודמוגרפיה'], ['סטטוס', 'בפיתוח']],
       },
       bama: {
-        name: 'במה',
+        name: 'במת האומה',
         relation: 'מיזם של KDM · זהות בפיתוח',
         meta: 'התוכן בניהול KDM · זהות בפיתוח',
         blurb: 'ערבי רעיונות פתוחים לציבור בבנייני האומה. לאחרונה: קונסטנטין קיסין בשיחה עם יונתן אדירי, 3 בדצמבר 2026.',
@@ -356,7 +356,7 @@ export const COPY = {
         tag: 'תוכנית ציבורית · בנייני האומה, ירושלים',
         lead: 'רעיונות גדולים, על הבמה, בבנייני האומה בירושלים.',
         body: [
-          'במה (במת האומה) היא התוכנית הציבורית של בנייני האומה. KDM מנהלת את התוכן שלה כיועצת לבנייני האומה: אנחנו בוחרים את הדוברים, בונים את השיחות ומביאים לקהל הירושלמי את ההוגים שמובילים היום את הדיון על ישראל ועל המערב.',
+          'במת האומה היא התוכנית הציבורית של בנייני האומה. KDM מנהלת את התוכן שלה כיועצת לבנייני האומה: אנחנו בוחרים את הדוברים, בונים את השיחות ומביאים לקהל הירושלמי את ההוגים שמובילים היום את הדיון על ישראל ועל המערב.',
         ],
         facts: [['איפה', 'בנייני האומה, ירושלים'], ['התפקיד שלנו', 'ניהול התוכן']],
         photoAlt: 'קונסטנטין קיסין ויונתן אדירי על הבמה בבנייני האומה, 3 בדצמבר 2026',
@@ -406,7 +406,7 @@ export const COPY = {
         title: 'קונסטנטין קיסין',
         sub: 'Where Do We Go From Here?',
         body: 'קונסטנטין קיסין, סאטיריקן, סופר ופרשן בריטי יליד ברית המועצות, בשיחה עם היזם יונתן אדירי על בינה מלאכותית, על האתגרים של החברה המערבית ועל מקומה של ישראל בעולם משתנה. ההופעה הראשונה שלו בישראל. באנגלית.',
-        place: 'במה · בנייני האומה',
+        place: 'במת האומה · בנייני האומה',
       },
     ],
     ideas: {
