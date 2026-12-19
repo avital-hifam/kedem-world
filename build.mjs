@@ -3,7 +3,7 @@
 // then a quiet ivory introduction, the editorial portfolio, the cobalt manifesto, a real photograph, the journal.
 // Pages per language: home, /work/, /ideas/ (+ one article), /people/, /contact/, one page per venture.
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
-import { COPY, SITE, PORTFOLIO, ALSO, VENTURES, SLUG, FIELDS, CONTACT_EMAIL, EMAILS } from './src/content.mjs';
+import { COPY, SITE, VENTURES, SLUG, FIELDS, CONTACT_EMAIL, EMAILS } from './src/content.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -40,55 +40,51 @@ function wordField(t, key) {
 
 // ---------- the portfolio (home and /work) ----------
 
-const facts = (a) => `<p class="feat__facts">${a.map((f) => `<span>${esc(f)}</span>`).join('')}</p>`;
-
-function portfolio(t, h = 'h3') {
-  const sc = t.ventures.school, iv = t.ventures.ivri, two = t.ventures.two, bama = t.ventures.bama;
-  return `
-  <article class="feat">
-    <figure class="feat__media feat__photo"><img src="/img/work/school.webp" alt="${esc(sc.photoAlt)}" width="1600" height="1200" loading="lazy"><figcaption class="caption">${esc(sc.photoCap)}</figcaption></figure>
-    <div class="feat__text">
-      ${badge(t, 'school')}
-      <p class="feat__rel">${esc(sc.relation)}</p>
-      <${h} class="feat__name"><a href="${href(t, SLUG.school)}">${esc(sc.name)}</a></${h}>
-      <p class="feat__say">${esc(sc.say)}</p>
-      <p class="feat__body">${esc(sc.body[0])}</p>
-      ${facts(sc.short)}
-      <p class="actions"><a class="btn" href="${FIELDS.school.url}" target="_blank" rel="noopener">${esc(sc.link)} ${OUTA}</a><a class="link" href="${href(t, SLUG.school)}">${esc(t.work.more)} ${ARR}</a></p>
-      <p class="fine">${esc(sc.note)}</p>
-    </div>
-  </article>
-  <article class="feat feat--flip">
-    <figure class="feat__media"><div class="ivrifield"><img src="/img/fields/ivri.webp" alt="${esc(iv.fieldAlt)}" width="900" height="604" loading="lazy"></div><figcaption class="caption">${esc(iv.fieldCap)}</figcaption></figure>
-    <div class="feat__text">
-      <p class="feat__rel">${esc(iv.relation)}</p>
-      <${h} class="feat__name"><a href="${href(t, SLUG.ivri)}">${esc(iv.name)}</a></${h}>
-      <div class="ivri-lines">${iv.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
-      <p class="feat__body">${esc(iv.body[0])}</p>
-      ${facts(iv.short)}
-      <p class="actions"><a class="btn btn--line" href="${FIELDS.ivri.url}" target="_blank" rel="noopener">${esc(iv.link)} ${OUTA}</a><a class="link" href="${href(t, SLUG.ivri)}">${esc(t.work.more)} ${ARR}</a></p>
-    </div>
-  </article>
-  <div class="dev">
-    <p class="label">${esc(t.home.devLabel)}</p>
-    <div class="dev__list">
-      <article class="dev__item">
-        <${h} class="dev__name"><a href="${href(t, SLUG.two)}">${esc(two.name)}</a></${h}>
-        <p>${esc(two.lead)}</p>
-        <p class="dev__meta">${esc(two.meta)}</p>
-      </article>
-      <article class="dev__item dev__item--img">
-        <img class="dev__thumb" src="/img/work/stage.webp" alt="${esc(bama.photoAlt)}" width="1600" height="1200" loading="lazy">
-        <div>
-          <${h} class="dev__name"><a href="${href(t, SLUG.bama)}">${esc(bama.name)}</a></${h}>
-          <p>${esc(bama.blurb)}</p>
-          <p class="dev__meta">${esc(bama.meta)}</p>
-        </div>
-      </article>
-    </div>
-  </div>
-  <nav class="also" aria-label="${esc(t.home.alsoLabel)}"><span class="label">${esc(t.home.alsoLabel)}</span>${ALSO.map((k) => `<a href="${href(t, SLUG[k])}">${nm(t, t.ventures[k].name)}</a>`).join('')}</nav>`;
+// Five ventures, equal weight: each an editorial feature on the same grid, its media alternating sides.
+// The photograph sits on a mat in the institution's own colour (the school's cobalt, Ivri's teal…);
+// the school's emblem is a small identity mark on its mat, never a plaque.
+const MAT = { school: 'school', ivri: 'ivri', arc: 'stone', two: 'stone', bama: 'ink' };
+function ventureMedia(t, key) {
+  const v = t.ventures[key], f = FIELDS[key];
+  let inner;
+  if (key === 'ivri') inner = `<div class="vm__field"><img src="/img/fields/ivri.webp" alt="${esc(v.fieldAlt)}" width="900" height="604" loading="lazy"></div>`;
+  else if (f.photo) inner = `<img class="vm__img" src="${f.photo.src}" alt="${esc(v.photoAlt)}" width="${f.photo.w}" height="${f.photo.h}" loading="lazy" style="object-position:${f.photo.pos || '50% 50%'}">`;
+  else inner = `<div class="vm__word" aria-hidden="true"><span>${esc(f.word[t.lang === 'he' ? 1 : 0])}</span></div>`;
+  const plate = key === 'school' ? `<img class="vm__emblem" src="/img/fields/school.svg" alt="${esc(v.badge)}" width="304" height="528">` : '';
+  return `<div class="vm vm--${MAT[key]}">${inner}${plate}</div>`;
 }
+
+function ventures(t, h = 'h3') {
+  const he = t.lang === 'he';
+  return `<ol class="vlist">${VENTURES.map((k, i) => {
+    const v = t.ventures[k], f = FIELDS[k];
+    const out = f.url ? `<a class="elink elink--quiet" href="${f.url}" target="_blank" rel="noopener"><span dir="ltr">${host(f.url)}</span> ${OUTA}</a>` : '';
+    return `
+  <li class="vrow vrow--${k}${i % 2 ? ' vrow--flip' : ''}">
+    <figure class="vrow__media">${ventureMedia(t, k)}</figure>
+    <div class="vrow__text">
+      <p class="endorse"><span class="endorse__n" aria-hidden="true">${he ? 'אבגדה'[i] : `0${i + 1}`}</span>${esc(v.endorse)}</p>
+      <${h} class="vrow__name"><a href="${href(t, SLUG[k])}">${nm(t, v.name)}</a></${h}>
+      <p class="vrow__prop">${esc(v.prop)}</p>
+      <p class="vrow__desc">${esc(v.desc)}</p>
+      <p class="vrow__facts">${v.short.map((x) => `<span>${esc(x)}</span>`).join('')}</p>
+      <p class="vrow__links"><a class="elink" href="${href(t, SLUG[k])}">${esc(t.work.more)} ${ARR}</a>${out}</p>
+      ${v.note ? `<p class="vrow__note">${esc(v.note)}</p>` : ''}
+    </div>
+  </li>`;
+  }).join('')}
+</ol>`;
+}
+
+// The firm itself: what we are hired to do.
+const firm = (t, h = 'h2') => { const f = t.home.firm; return `<section class="firm" aria-labelledby="firm-title"><div class="wrap firm__in">
+  <p class="label">${esc(f.label)}</p>
+  <div>
+    <${h} id="firm-title" class="firm__title">${esc(f.title)}</${h}>
+    <p class="firm__body">${esc(f.body)}</p>
+    <p class="actions"><a class="elink" href="${href(t, 'people')}#contact">${esc(f.cta)} ${ARR}</a></p>
+  </div>
+</div></section>`; };
 
 // ---------- page frame ----------
 
@@ -128,7 +124,7 @@ function head(t, path, title, desc) {
 function header(t, path, current, onCobalt) {
   const main = t.lang === 'he' ? 'ראשי' : 'Main';
   const navItem = (k) => `<a href="${href(t, k)}"${current === k ? ' aria-current="page"' : ''}>${esc(t.nav[k])}</a>`;
-  const nav = ['work', 'ideas', 'people', 'contact'].map(navItem).join('');
+  const nav = ['work', 'people'].map(navItem).join('');
   const lang = `<a class="lang" href="/${t.other}${path}" hreflang="${t.other}" lang="${t.other}" aria-label="${esc(t.otherAria)}">${esc(t.otherLabel)}</a>`;
   return `<header class="hdr${onCobalt ? ' hdr--cobalt' : ''}">
   <div class="wrap hdr__in">
@@ -150,9 +146,8 @@ function footer(t) {
       <p class="foot__tag">${t.tagline.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
     </div>
     <div class="foot__cols">
-      ${col(t.nav.work, PORTFOLIO.map(vlink).join(''))}
-      ${col(t.home.alsoLabel, ALSO.map(vlink).join(''))}
-      ${col('KDM', ['ideas', 'people', 'contact'].map((k) => `<a href="${href(t, k)}">${esc(t.nav[k])}</a>`).join(''))}
+      ${col(t.home.workLabel, VENTURES.map(vlink).join(''))}
+      ${col('KDM', ['work', 'people'].map((k) => `<a href="${href(t, k)}">${esc(t.nav[k])}</a>`).join(''))}
       ${col(t.contact.title.replace(/\.$/, ''), EMAILS.map((e) => `<a href="mailto:${e[2]}"><span>${esc(t.lang === 'he' ? e[1] : e[0])}</span><span class="mail" dir="ltr">${e[2]}</span></a>`).join(''))}
     </div>
     <div class="foot__bottom"><span>${esc(t.footer.place)}</span><span dir="ltr">kedem.world · © ${new Date().getFullYear()} KDM</span></div>
@@ -182,7 +177,7 @@ const opening = (title, lead) => `<section class="wrap opening"><h1>${esc(title)
 
 function home(t) {
   const h = t.home, hero = h.hero, v = t.ventures, he = t.lang === 'he';
-  const sc = v.school, iv = v.ivri, st = v.bama, two = v.two, f = h.founders;
+  const f = h.founders;
   const tight = `/brand/${he ? 'hebrew' : 'latin'}-ivory-tight.svg`;
   // Cover: an exhibition poster. Statement and call to action in the first view; the wordmark as the building, cut by the page.
   const cover = `<div class="poster">
@@ -192,59 +187,16 @@ function home(t) {
     <h1 class="poster__title">${hero.title.map((l) => `<span>${esc(l)}</span>`).join('')}</h1>
     <div class="poster__side">
       <p class="poster__lede">${esc(hero.lede)}</p>
-      <p class="actions"><a class="btn btn--ivory" href="#work">${esc(hero.cta)} <span class="arrow" aria-hidden="true">↓</span></a><a class="link link--ivory" href="${href(t, 'contact')}">${esc(hero.cta2)} ${ARR}</a></p>
+      <p class="actions"><a class="btn btn--ivory" href="#work">${esc(hero.cta)} <span class="arrow" aria-hidden="true">↓</span></a><a class="link link--ivory" href="${href(t, 'people')}#contact">${esc(hero.cta2)} ${ARR}</a></p>
     </div>
   </section>
   <div class="poster__mark" aria-hidden="true"><img src="${tight}" alt="" width="${he ? 283 : 334}" height="${he ? 130 : 100}"></div>
 </div>`;
-  const num = (n) => `<span class="ed__num" aria-hidden="true">${he ? ['א', 'ב', 'ג'][n - 1] : `0${n}`}</span>`;
-  const factsLine = (a) => `<p class="ed__facts">${a.map((x) => `<span>${esc(x)}</span>`).join('')}</p>`;
   return page(t, '/', t.meta.title, `
+${firm(t)}
 <section id="work" class="work" aria-labelledby="work-title" tabindex="-1">
-  <div class="wrap work__head"><h2 id="work-title" class="label-lg">${esc(h.workLabel)}</h2><a class="link" href="${href(t, 'work')}">${esc(h.workAllLink)} ${ARR}</a></div>
-
-  <article class="ed ed--school">
-    <figure class="ed__photo"><img src="/img/work/school.webp" alt="${esc(sc.photoAlt)}" width="1600" height="1200" loading="lazy"><figcaption class="caption">${esc(h.schoolCap)}</figcaption></figure>
-    <div class="ed__school-field" aria-hidden="true"><img src="/img/fields/school.svg" alt="" width="304" height="528"></div>
-    <div class="ed__text">
-      ${num(1)}
-      <p class="ed__rel">${esc(sc.relation)}</p>
-      <h3 class="ed__name"><a href="${href(t, SLUG.school)}">${esc(sc.name)}</a></h3>
-      <p class="ed__say">${esc(sc.say)}</p>
-      ${factsLine(sc.short)}
-      <p class="actions"><a class="btn" href="${FIELDS.school.url}" target="_blank" rel="noopener">${esc(sc.link)} ${OUTA}</a><a class="link" href="${href(t, SLUG.school)}">${esc(t.work.more)} ${ARR}</a></p>
-      <p class="fine">${esc(sc.note)}</p>
-    </div>
-  </article>
-
-  <article class="ed ed--ivri">
-    <div class="wrap ed--ivri__in">
-      <div class="ed__aside">
-        ${num(2)}
-        <img class="ed__ivrimark" src="/img/fields/ivri.webp" alt="${esc(iv.fieldAlt)}" width="900" height="604" loading="lazy">
-      </div>
-      <div class="ed__main">
-        <p class="ed__rel">${esc(iv.relation)}</p>
-        <h3 class="ed__name"><a href="${href(t, SLUG.ivri)}">${esc(iv.name)}</a></h3>
-        <p class="ed__lines">${iv.lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</p>
-        ${factsLine(iv.short)}
-        <p class="actions"><a class="btn btn--ink" href="${FIELDS.ivri.url}" target="_blank" rel="noopener">${esc(iv.link)} ${OUTA}</a><a class="link link--ink" href="${href(t, SLUG.ivri)}">${esc(t.work.more)} ${ARR}</a></p>
-      </div>
-    </div>
-  </article>
-
-  <article class="ed ed--stage">
-    <figure class="ed__wide"><img src="/img/work/stage.webp" alt="${esc(st.photoAlt)}" width="1600" height="1200" loading="lazy"></figure>
-    <div class="wrap ed__under">
-      <div>${num(3)}<p class="ed__rel">${esc(st.meta)}</p><h3 class="ed__name"><a href="${href(t, SLUG.bama)}">${nm(t, st.name)}</a></h3></div>
-      <div><p class="ed__say">${esc(st.lead)}</p><p class="caption">${esc(h.stageCap)}</p><p class="actions"><a class="link" href="${href(t, SLUG.bama)}">${esc(t.work.more)} ${ARR}</a></p></div>
-    </div>
-  </article>
-
-  <div class="wrap index">
-    <div class="index__row"><p class="label">${esc(h.indexDev)}</p><p><a class="index__name" href="${href(t, SLUG.two)}">${esc(two.name)}</a> <span class="index__desc">${esc(two.line)} ${esc(two.meta)}.</span></p></div>
-    <div class="index__row"><p class="label">${esc(h.alsoLabel)}</p><p>${ALSO.map((k) => `<a class="index__name" href="${href(t, SLUG[k])}">${nm(t, v[k].name)}</a>`).join('<span class="index__sep" aria-hidden="true">·</span>')}</p></div>
-  </div>
+  <div class="wrap work__head"><h2 id="work-title" class="label-lg">${esc(h.workLabel)}</h2></div>
+  <div class="wrap">${ventures(t)}</div>
 </section>
 
 <section class="founders" aria-labelledby="fd-title">
@@ -291,21 +243,12 @@ function entry(t, a, h = 'h2') {
 function work(t) {
   const w = t.work;
   return page(t, '/work/', `${w.title.replace(/\.$/, '')} · KDM`, `
-${opening(w.title, w.lead)}
-<section class="wrap pf pf--page">${portfolio(t, 'h2')}</section>
-<section class="arms">
-  <div class="wrap">
-    <h2 class="arms__title">${esc(w.armsTitle)}</h2>
-    <div class="arms__grid">${w.arms.map((a) => `
-      <article class="arm">
-        <p class="label">${esc(a.tag)}</p>
-        <h3>${nm(t, a.name)}</h3>
-        <p>${esc(a.body)}</p>
-        <a class="link" href="${href(t, a.cta[1] === 'contact' ? 'contact' : SLUG[a.cta[1]])}">${esc(a.cta[0])} ${ARR}</a>
-      </article>`).join('')}
-    </div>
-  </div>
-</section>`, { desc: w.lead, current: 'work' });
+${opening(w.title)}
+${firm(t)}
+<section class="work work--page" aria-labelledby="work-title">
+  <div class="wrap work__head"><h2 id="work-title" class="label-lg">${esc(t.home.workLabel)}</h2></div>
+  <div class="wrap">${ventures(t)}</div>
+</section>`, { current: 'work' });
 }
 
 function venture(t, key) {
@@ -313,7 +256,7 @@ function venture(t, key) {
   const i = VENTURES.indexOf(key), next = VENTURES[(i + 1) % VENTURES.length];
   const cta = f.url && v.link
     ? `<a class="btn${key === 'ivri' ? ' btn--line' : ''}" href="${f.url}" target="_blank" rel="noopener">${esc(v.link)} ${OUTA}</a>`
-    : `<a class="btn" href="${href(t, 'contact')}">${esc(t.contact.title.replace(/\.$/, ''))} ${ARR}</a>`;
+    : `<a class="btn" href="${href(t, 'people')}#contact">${esc(t.contact.title.replace(/\.$/, ''))} ${ARR}</a>`;
   let media;
   if (key === 'ivri') media = `<figure class="vmedia"><div class="ivrifield ivrifield--wide"><img src="/img/fields/ivri.webp" alt="${esc(v.fieldAlt)}" width="900" height="604"></div><figcaption class="wrap caption">${esc(v.fieldCap)}</figcaption></figure>`;
   else if (f.photo) media = `<figure class="vmedia"><img src="${f.photo.src}" alt="${esc(v.photoAlt)}" width="${f.photo.w}" height="${f.photo.h}"${f.photo.pos ? ` style="object-position:${f.photo.pos}"` : ''}><figcaption class="wrap caption">${esc(v.photoCap || v.photoAlt)}</figcaption></figure>`;
@@ -338,7 +281,7 @@ function venture(t, key) {
   <p class="label"><a href="${href(t, 'work')}">${esc(t.misc.back)}</a> · ${esc(v.relation)}</p>
   <div class="vhead__grid">
     <div>
-      <h1 class="vhead__name">${esc(v.name)}</h1>
+      <h1 class="vhead__name">${nm(t, v.name)}</h1>
       <p class="vhead__lead">${esc(v.say || v.lead)}</p>
       <p class="actions">${cta}</p>
     </div>
@@ -363,33 +306,8 @@ ${events}
 </nav>`, { desc: v.lead, current: 'work' });
 }
 
-function ideas(t) {
-  const d = t.ideas;
-  return page(t, '/ideas/', `${d.title.replace(/\.$/, '')} · KDM`, `
-${opening(d.title, d.lead)}
-<section class="wrap journal">${d.articles.map((a) => entry(t, a)).join('')}</section>`, { desc: d.lead, current: 'ideas' });
-}
-
-function article(t, a) {
-  const d = t.ideas;
-  return page(t, `/ideas/${a.slug}/`, `${a.title} · KDM`, `
-<article>
-  <header class="wrap ahead">
-    <p class="label"><a href="${href(t, 'ideas')}">${esc(d.title.replace(/\.$/, ''))}</a> · ${esc(a.kicker)}</p>
-    <h1>${esc(a.title)}</h1>
-    <p class="ahead__dek">${esc(a.dek)}</p>
-    <p class="fine">${esc(d.draft)}</p>
-  </header>
-  <figure class="wrap aplate"><img src="/img/ref/engraving-book.webp" alt="${esc(a.figAlt)}" width="512" height="512"><figcaption class="caption">${esc(a.figCap)}</figcaption></figure>
-  <div class="wrap atext">
-    ${a.body.map(([tag, s]) => `<${tag}>${esc(s)}</${tag}>`).join('\n    ')}
-    <p class="actions"><a class="link" href="${href(t, 'ideas')}">${esc(d.back)} ${ARR}</a><a class="link" href="${href(t, 'work')}">${esc(d.toWork)} ${ARR}</a></p>
-  </div>
-</article>`, { desc: a.dek, current: 'ideas' });
-}
-
 function people(t) {
-  const p = t.people;
+  const p = t.people, c = t.contact;
   return page(t, '/people/', `${p.title.replace(/\.$/, '')} · KDM`, `
 ${opening(p.title, p.lead)}
 <figure class="band band--short">
@@ -402,22 +320,18 @@ ${opening(p.title, p.lead)}
     <p class="person__role">${esc(x.role)}</p>
     <p>${esc(x.bio)}</p>
   </article>`).join('')}
-</section>`, { desc: p.lead, current: 'people' });
-}
-
-function contact(t) {
-  const c = t.contact;
-  const sites = ['school', 'ivri', 'arc'];
-  return page(t, '/contact/', `${c.title.replace(/\.$/, '')} · KDM`, `
-${opening(c.title, c.lead)}
-<section class="wrap contact">
-  <ul class="contact__people">${EMAILS.map((e) => `<li><span class="label">${esc(t.lang === 'he' ? e[1] : e[0])}</span><a href="mailto:${e[2]}" dir="ltr">${e[2]}</a></li>`).join('')}</ul>
-  <p class="actions"><a class="btn" href="mailto:${CONTACT_EMAIL}">${esc(c.cta)} ${ARR}</a></p>
-  <div class="contact__sites">
-    <p class="label">${esc(c.ventures)}</p>
-    <ul>${sites.map((k) => `<li><span>${nm(t, t.ventures[k].name)}</span><a class="link" href="${FIELDS[k].url}" target="_blank" rel="noopener">${host(FIELDS[k].url)} ${OUTA}</a></li>`).join('')}</ul>
+</section>
+<section id="contact" class="contact-band" aria-labelledby="ct-title" tabindex="-1">
+  <div class="wrap split">
+    <p class="label">${esc(t.nav.people.split(/ & | ו/).pop())}</p>
+    <div>
+      <h2 id="ct-title" class="contact-band__title">${esc(c.title)}</h2>
+      <p class="contact-band__lead">${esc(c.lead)}</p>
+      <ul class="contact__people">${EMAILS.map((e) => `<li><span class="label">${esc(t.lang === 'he' ? e[1] : e[0])}</span><a href="mailto:${e[2]}" dir="ltr">${e[2]}</a></li>`).join('')}</ul>
+      <p class="actions"><a class="btn btn--ivory" href="mailto:${CONTACT_EMAIL}">${esc(c.cta)} ${ARR}</a></p>
+    </div>
   </div>
-</section>`, { desc: c.lead, current: 'contact' });
+</section>`, { desc: p.lead, current: 'people' });
 }
 
 // ---------- write ----------
@@ -430,10 +344,7 @@ for (const lang of ['en', 'he']) {
   };
   write('/', home(t));
   write('/work/', work(t));
-  write('/ideas/', ideas(t));
-  for (const a of t.ideas.articles) write(`/ideas/${a.slug}/`, article(t, a));
   write('/people/', people(t));
-  write('/contact/', contact(t));
   for (const k of VENTURES) write(`/${SLUG[k]}/`, venture(t, k));
 }
 

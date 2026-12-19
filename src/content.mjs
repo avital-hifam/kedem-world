@@ -9,11 +9,9 @@ export const EMAILS = [['Theo Landau', 'תיאו לנדאו', 'theo@kedem.world'
 export const CONTACT_EMAIL = EMAILS.map((e) => e[2]).join(','); // one button writes to both
 
 // Every page about a piece of the work. slug = its address (/en/<slug>/).
-// PORTFOLIO is the four on home and /work; ALSO is listed under "Also at KDM".
-export const PORTFOLIO = ['school', 'ivri', 'two', 'bama'];
-export const ALSO = ['institute', 'arc', 'learning'];
-export const VENTURES = [...PORTFOLIO, ...ALSO];
-export const SLUG = { school: 'school', ivri: 'ivri', two: '2pt1', bama: 'bama', institute: 'institute', arc: 'arc', learning: 'learning' };
+// All five ventures carry equal weight on home and /work, in this order.
+export const VENTURES = ['school', 'ivri', 'arc', 'two', 'bama'];
+export const SLUG = { school: 'school', ivri: 'ivri', two: '2pt1', bama: 'bama', arc: 'arc' };
 
 // Each institution keeps its own visual field (never KDM's colours on an established venture).
 // kind: school = its emblem + Hebrew wordmark on its own blue; ivri = its mark on its pale teal;
@@ -24,9 +22,7 @@ export const FIELDS = {
   ivri: { kind: 'ivri', url: IVRI_URL },
   two: { kind: 'word', tone: 'stone', word: ['2.1', '2.1'] },
   bama: { kind: 'word', tone: 'ink', word: ['Stage of the Nation', 'במת האומה'], photo: { src: '/img/work/stage.webp', w: 1600, h: 1200, pos: '50% 62%' } },
-  institute: { kind: 'word', tone: 'stone', word: ['KDM Institute', 'מכון KDM'] },
   arc: { kind: 'word', tone: 'stone', word: ['ARC', 'ARC'], url: ARC_URL, photo: { src: '/img/work/arc.webp', w: 1422, h: 1067, pos: '50% 30%' } },
-  learning: { kind: 'word', tone: 'stone', word: ['Adult learning', 'לימוד למבוגרים'] },
 };
 
 export const COPY = {
@@ -41,7 +37,7 @@ export const COPY = {
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
-    nav: { work: 'The work', ideas: 'Ideas', people: 'People', contact: 'Contact' },
+    nav: { work: 'The work', people: 'People & contact' },
     meta: {
       title: 'KDM · Ancient wisdom. Future builders.',
       description: 'KDM (Kedem) builds institutions that form people across a whole life: schools, fellowships for young leaders, public stages for ideas, and work on what enables families to grow. Jerusalem.',
@@ -68,16 +64,17 @@ export const COPY = {
       workAll: 'View the portfolio',
       creed: 'Jewish. Zionist. Worldly. Centrist. Builders.',
       creedOpen: 'Israel has built a state, an army, and an economy the world envies. The next task is culture.', // DRAFT
-      creedBody: 'Kedem is Hebrew for what came first, and its root points forward. We take the oldest and best of Jewish and Western civilization and build with it, to one standard: everything that bears the name should feel built, not branded.', // DRAFT
+      creedBody: 'Kedem is Hebrew for what came first, and its root points forward. We take the oldest and best of Jewish and Western civilization and build with it: institutions that belong to the whole country, not to one camp.', // DRAFT
       ideasTitle: 'Ideas.',
       hero: {
         kicker: 'Ancient wisdom. Future builders.',
         title: ['We build', 'cultural institutions.'],
-        lede: 'KDM is an independent firm in Jerusalem. We found schools, fellowships, and public stages, and we build them with partners. Our nonprofit, KDM Institute, carries the research and the public work.',
+        lede: 'KDM is an independent firm in Jerusalem. Governments and institutions hire us to build schools, fellowships, conferences, and public programs, and we found and run ventures of our own.',
         cta: 'See the work',
-        cta2: 'Build with us',
+        cta2: 'Work with us',
       },
-      workLabel: 'The work',
+      workLabel: 'Our ventures',
+      firm: { label: 'The firm', title: 'Hired to build.', body: 'Schools, conferences, fellowships, and programs for governments and institutions, from the first idea to opening day.', cta: 'Work with us' },
       workAllLink: 'All of the work',
       indexDev: 'In development',
       stageCap: 'Konstantin Kisin in conversation with Yonatan Adiri, Binyanei HaUma, Jerusalem, 3 December 2026. Documentary photograph.',
@@ -85,7 +82,7 @@ export const COPY = {
       founders: {
         label: 'The founders',
         title: 'Who builds KDM.',
-        story: 'KDM began with a school. In 2026 Theo Landau and Avital Schreiber Levy set out to found Kedem, a Jewish classical school in Jerusalem. The work showed them how much more needed building: fellowships for young leaders, public stages for serious argument, learning for adults. KDM is the firm they founded to build it.',
+        story: 'KDM began with a school. In 2026 Theo Landau and Avital Schreiber Levy set out to found Kedem, a Jewish classical school in Jerusalem. The work showed them how much more needed building: fellowships for young leaders, public stages for serious argument, research on Israel’s families. KDM is the firm they founded to build it.',
         more: 'More about the founders',
         people: [
           { key: 'theo', name: 'Theo Landau', role: 'Founder', short: 'Has spent his career founding schools and programs: Tohu Academy, the Amichai school in Tel Aviv, Moonshots, and IVRI Fellows. MA in educational leadership, Harvard.', alt: 'Theo Landau' },
@@ -95,7 +92,6 @@ export const COPY = {
     },
     work: {
       title: 'The work.',
-      lead: 'Four undertakings. Distinct institutions, connected by a commitment to building culture across a whole life.',
       alsoTitle: 'Also at KDM',
       armsTitle: 'Two arms, one name',
       arms: [
@@ -107,6 +103,9 @@ export const COPY = {
     ventures: {
       school: {
         name: 'Kedem School',
+        endorse: 'Founded by KDM',
+        prop: 'Israel’s only Jewish classical school.',
+        desc: 'Torah and the great books, languages from the first years, logic, music, and character first.',
         relation: 'Founded by KDM',
         say: 'Israel’s only Jewish classical school.',
         short: ['Mamad Torani elementary', 'Gan hova, grade 1, grade 2', 'Opening September 2027', 'Talbiyeh–Katamon, Jerusalem'],
@@ -127,6 +126,9 @@ export const COPY = {
       },
       ivri: {
         name: 'IVRI Fellows',
+        endorse: 'A KDM partner',
+        prop: 'A six-month fellowship for Israel’s next generation of builders.',
+        desc: 'Four sources read together: the Jewish canon, Western classical thought, Zionist thought, and Israeli high tech.',
         relation: 'Partner · Fellowship',
         line: 'A six-month fellowship for Israel’s next generation of builders.',
         lines: ['Israel turns one hundred in 2048.', 'The people who will shape it are being formed now.', 'IVRI is a fellowship for a few of them.'],
@@ -144,21 +146,28 @@ export const COPY = {
       },
       two: {
         name: '2.1',
-        relation: 'KDM initiative · Identity in development',
-        meta: 'A KDM Institute initiative · identity in development',
+        endorse: 'A KDM venture',
+        prop: 'What keeps Israel young.',
+        desc: 'Israel is the one developed country where families still choose to grow. 2.1 studies why, and works on what will keep it so.',
+        relation: 'KDM venture · Research',
+        meta: 'Research · Family and demography',
+        short: ['Research and policy', 'Family and demography'],
         line: 'Demography, families, and generational continuity.',
-        tag: 'Research · Identity in development',
+        tag: 'Research',
         lead: 'Research and policy on family and demography: what keeps Israel young, and what it will take to keep it that way.',
         body: [
           'Israel is the one developed country where families still choose to grow. 2.1 studies why, and works on the policy, the culture, and the institutions that will keep it so.',
-          'The project is in its early stages at KDM Institute. Its own identity and site are in development.',
         ],
-        facts: [['Arm', 'KDM Institute'], ['Field', 'Family and demography'], ['Status', 'In development']],
+        facts: [['Field', 'Family and demography'], ['Work', 'Research and policy']],
       },
       bama: {
         name: 'Stage of the Nation',
-        relation: 'KDM initiative · Identity in development',
-        meta: 'Programmed by KDM · identity in development',
+        endorse: 'Programmed by KDM',
+        prop: 'Big ideas, live, at Binyanei HaUma.',
+        desc: 'The public program of Binyanei HaUma. KDM chooses the speakers and shapes the conversations.',
+        relation: 'KDM venture · Public program',
+        meta: 'Programmed by KDM',
+        short: ['Binyanei HaUma, Jerusalem', 'Most recently: Konstantin Kisin, 3 December 2026'],
         blurb: 'Public evenings of ideas at Binyanei HaUma. Most recently: Konstantin Kisin in conversation with Yonatan Adiri, 3 December 2026.',
         line: 'Public evenings of ideas in Jerusalem.',
         tag: 'Public program · Binyanei HaUma, Jerusalem',
@@ -183,16 +192,20 @@ export const COPY = {
         facts: [['Arm', 'Nonprofit'], ['Work', 'Research, schools, fellowships, scholarships']],
       },
       arc: {
-        name: 'KDM at ARC',
-        relation: 'Partner · A KDM pavilion, in the making',
+        name: 'ARC & Israel',
+        endorse: 'A KDM pavilion',
+        prop: 'Israel in the conversation about the future of the West.',
+        desc: 'At ARC, the Alliance for Responsible Citizenship, thinkers and builders from across the world make the case for a confident, responsible West.',
+        relation: 'KDM venture · Partner',
+        short: ['Alliance for Responsible Citizenship'],
         line: 'A pavilion for the Alliance for Responsible Citizenship.',
         tag: 'Partner · Alliance for Responsible Citizenship',
-        lead: 'KDM is building a pavilion for ARC, the Alliance for Responsible Citizenship, to bring Israel’s builders into the conversation about the future of the West.',
+        lead: 'KDM’s pavilion at ARC, the Alliance for Responsible Citizenship: Israel’s builders in the conversation about the future of the West.',
         body: [
-          'ARC gathers thinkers, leaders, and builders from across the world to make the case for a confident, responsible West. KDM is designing a pavilion to bring Israel into that room and show an Israel worth loving.',
+          'ARC gathers thinkers, leaders, and builders from across the world to make the case for a confident, responsible West. KDM’s pavilion brings Israel into that room and shows an Israel worth loving.',
         ],
-        facts: [['Event', 'ARC, Alliance for Responsible Citizenship'], ['Our role', 'A KDM pavilion'], ['Status', 'In the making']],
-        photoAlt: 'The hall at the ARC Conference 2026 (the pavilion is still in the making)',
+        facts: [['Event', 'ARC, Alliance for Responsible Citizenship'], ['Our role', 'The KDM pavilion']],
+        photoAlt: 'The hall at the ARC Conference',
         link: 'Visit arcforum.com',
       },
       learning: {
@@ -242,7 +255,7 @@ export const COPY = {
     },
     people: {
       title: 'The people.',
-      lead: 'KDM is the Jerusalem-based work of Theo Landau and Avital Schreiber Levy.',
+      lead: 'KDM is the Jerusalem firm of Theo Landau and Avital Schreiber Levy.',
       list: [
         {
           name: 'Theo Landau',
@@ -258,7 +271,7 @@ export const COPY = {
     },
     contact: {
       title: 'Get in touch.',
-      lead: 'To work with KDM, to support the Institute, or for anything else, write to us.',
+      lead: 'To work with KDM, or for anything else, write to us.',
       cta: 'Write to us both',
       ventures: 'Each institution has its own site:',
     },
@@ -277,7 +290,7 @@ export const COPY = {
     skip: 'דלגו לתוכן',
     menu: 'תפריט',
     close: 'סגירה',
-    nav: { work: 'העשייה', ideas: 'רעיונות', people: 'אנשים', contact: 'צרו קשר' },
+    nav: { work: 'העשייה', people: 'אנשים וקשר' },
     meta: {
       title: 'KDM · חכמה עתיקה. בוני העתיד.',
       description: 'KDM (קדם) בונה מוסדות שמעצבים אנשים לאורך כל החיים: בתי ספר, תוכניות עמיתים למנהיגים צעירים, במות ציבוריות לרעיונות, ועבודה על מה שמאפשר למשפחות לגדול. ירושלים.',
@@ -304,16 +317,17 @@ export const COPY = {
       workAll: 'לכל המיזמים',
       creed: 'יהודים. ציונים. פתוחים לעולם. ממלכתיים. בונים.',
       creedOpen: 'ישראל בנתה מדינה, צבא וכלכלה שהעולם מקנא בהם. המשימה הבאה היא תרבות.', // DRAFT
-      creedBody: '״קדם״ הוא מה שהיה ראשון, ומאותו שורש באה גם ה״קדימה״. אנחנו לוקחים את המיטב של הציוויליזציה היהודית והמערבית ובונים איתו, ומחזיקים בסטנדרט אחד: כל מה שנושא את השם צריך להרגיש בנוי, לא ממותג.', // DRAFT
+      creedBody: '״קדם״ הוא מה שהיה ראשון, ומאותו שורש באה גם ה״קדימה״. אנחנו לוקחים את המיטב של הציוויליזציה היהודית והמערבית ובונים איתו מוסדות ששייכים לכל הארץ, לא למחנה אחד.', // DRAFT
       ideasTitle: 'רעיונות.',
       hero: {
         kicker: 'חכמה עתיקה. בוני העתיד.',
         title: ['אנחנו בונים', 'מוסדות תרבות.'],
-        lede: 'KDM היא חברה עצמאית בירושלים. אנחנו מקימים בתי ספר, תוכניות עמיתים ובמות ציבוריות, ובונים אותם יחד עם שותפים. מכון KDM, הזרוע ללא מטרות רווח שלנו, אחראי על המחקר ועל העשייה הציבורית.',
+        lede: 'KDM היא חברה עצמאית בירושלים. ממשלות ומוסדות שוכרים אותנו לבנות בתי ספר, תוכניות עמיתים, כנסים ותוכניות ציבוריות, ואנחנו גם מקימים ומפעילים מיזמים משלנו.',
         cta: 'לעשייה שלנו',
-        cta2: 'לבנות איתנו',
+        cta2: 'לעבוד איתנו',
       },
-      workLabel: 'העשייה',
+      workLabel: 'המיזמים שלנו',
+      firm: { label: 'החברה', title: 'שוכרים אותנו כדי לבנות.', body: 'בתי ספר, כנסים, תוכניות עמיתים ותוכניות לממשלות ולמוסדות, מהרעיון הראשון ועד יום הפתיחה.', cta: 'לעבוד איתנו' },
       workAllLink: 'לכל העשייה',
       indexDev: 'בפיתוח',
       stageCap: 'קונסטנטין קיסין בשיחה עם יונתן אדירי, בנייני האומה, ירושלים, 3 בדצמבר 2026. צילום תיעודי.',
@@ -321,7 +335,7 @@ export const COPY = {
       founders: {
         label: 'המייסדים',
         title: 'מי בונה את KDM.',
-        story: 'KDM התחילה מבית ספר. ב־2026 יצאו תיאו לנדאו ואביטל שרייבר לוי להקים את קדם, בית ספר יהודי קלאסי בירושלים. תוך כדי העבודה התברר להם כמה עוד צריך לבנות: תוכניות עמיתים למנהיגים צעירים, במות ציבוריות לוויכוח רציני, לימוד למבוגרים. KDM היא החברה שהקימו כדי לבנות את כל זה.',
+        story: 'KDM התחילה מבית ספר. ב־2026 יצאו תיאו לנדאו ואביטל שרייבר לוי להקים את קדם, בית ספר יהודי קלאסי בירושלים. תוך כדי העבודה התברר להם כמה עוד צריך לבנות: תוכניות עמיתים למנהיגים צעירים, במות ציבוריות לוויכוח רציני, מחקר על המשפחות בישראל. KDM היא החברה שהקימו כדי לבנות את כל זה.',
         more: 'עוד על המייסדים',
         people: [
           { key: 'theo', name: 'תיאו לנדאו', role: 'מייסד', short: 'את דרכו המקצועית הקדיש להקמת בתי ספר ותוכניות: אקדמיית תוהו, בית הספר עמיחי בתל אביב, Moonshots ו״עמיתי עברי״. תואר שני במנהיגות חינוכית, הרווארד.', alt: 'תיאו לנדאו' },
@@ -331,7 +345,6 @@ export const COPY = {
     },
     work: {
       title: 'העשייה.',
-      lead: 'ארבעה מיזמים. מוסדות עם זהות משלהם, שמחברת ביניהם מחויבות לבניית תרבות לאורך כל החיים.',
       alsoTitle: 'עוד ב־KDM',
       armsTitle: 'שתי זרועות, שם אחד',
       arms: [
@@ -343,6 +356,9 @@ export const COPY = {
     ventures: {
       school: {
         name: 'בית הספר קדם',
+        endorse: 'הוקם בידי KDM',
+        prop: 'בית הספר היהודי הקלאסי היחיד בישראל.',
+        desc: 'תורה וספרי המופת, שפות מהשנים הראשונות, לוגיקה, מוזיקה, ומידות טובות לפני הכול.',
         relation: 'הוקם בידי KDM',
         say: 'בית הספר היהודי הקלאסי היחיד בישראל.',
         short: ['יסודי ממ״ד תורני', 'גן חובה, כיתה א׳, כיתה ב׳', 'נפתח בספטמבר 2027', 'טלביה–קטמון, ירושלים'],
@@ -363,6 +379,9 @@ export const COPY = {
       },
       ivri: {
         name: 'עמיתי עברי',
+        endorse: 'שותפים של KDM',
+        prop: 'תוכנית של חצי שנה לדור הבא של הבונים בישראל.',
+        desc: 'ארבעה מקורות שנקראים יחד: המקורות היהודיים, המחשבה הקלאסית המערבית, המחשבה הציונית וההייטק הישראלי.',
         relation: 'שותפות · תוכנית עמיתים',
         line: 'תוכנית של חצי שנה לדור הבא של הבונים בישראל.',
         lines: ['ב־2048 ישראל תהיה בת מאה.', 'האנשים שיעצבו אותה מתעצבים עכשיו.', 'עברי היא תוכנית עמיתים למעטים מהם.'],
@@ -380,21 +399,28 @@ export const COPY = {
       },
       two: {
         name: '2.1',
-        relation: 'מיזם של KDM · זהות בפיתוח',
-        meta: 'מיזם של מכון KDM · זהות בפיתוח',
+        endorse: 'מיזם של KDM',
+        prop: 'מה שומר על ישראל צעירה.',
+        desc: 'ישראל היא המדינה המפותחת היחידה שבה משפחות עדיין בוחרות לגדול. 2.1 חוקר למה, ועובד על מה שישמור על זה.',
+        relation: 'מיזם של KDM · מחקר',
+        meta: 'מחקר · משפחה ודמוגרפיה',
+        short: ['מחקר ומדיניות', 'משפחה ודמוגרפיה'],
         line: 'דמוגרפיה, משפחות והמשכיות בין הדורות.',
-        tag: 'מחקר · זהות בפיתוח',
+        tag: 'מחקר',
         lead: 'מחקר ומדיניות על משפחה ודמוגרפיה: מה שומר על ישראל צעירה, ומה יידרש כדי שתישאר כזו.',
         body: [
           'ישראל היא המדינה המפותחת היחידה שבה משפחות עדיין בוחרות לגדול. 2.1 חוקר למה, ועובד על המדיניות, התרבות והמוסדות שישמרו על זה.',
-          'הפרויקט נמצא בשלביו הראשונים במכון KDM. הזהות והאתר שלו בפיתוח.',
         ],
-        facts: [['זרוע', 'מכון KDM'], ['תחום', 'משפחה ודמוגרפיה'], ['סטטוס', 'בפיתוח']],
+        facts: [['תחום', 'משפחה ודמוגרפיה'], ['העבודה', 'מחקר ומדיניות']],
       },
       bama: {
         name: 'במת האומה',
-        relation: 'מיזם של KDM · זהות בפיתוח',
-        meta: 'התוכן בניהול KDM · זהות בפיתוח',
+        endorse: 'התוכן בניהול KDM',
+        prop: 'רעיונות גדולים, על הבמה של בנייני האומה.',
+        desc: 'התוכנית הציבורית של בנייני האומה. KDM בוחרת את הדוברים ובונה את השיחות.',
+        relation: 'מיזם של KDM · תוכנית ציבורית',
+        meta: 'התוכן בניהול KDM',
+        short: ['בנייני האומה, ירושלים', 'לאחרונה: קונסטנטין קיסין, 3 בדצמבר 2026'],
         blurb: 'ערבי רעיונות פתוחים לציבור בבנייני האומה. לאחרונה: קונסטנטין קיסין בשיחה עם יונתן אדירי, 3 בדצמבר 2026.',
         line: 'ערבי רעיונות פתוחים לציבור בירושלים.',
         tag: 'תוכנית ציבורית · בנייני האומה, ירושלים',
@@ -419,16 +445,20 @@ export const COPY = {
         facts: [['זרוע', 'ללא מטרות רווח'], ['תחומים', 'מחקר, בתי ספר, תוכניות עמיתים, מלגות']],
       },
       arc: {
-        name: 'KDM ב־ARC',
-        relation: 'שותפות · ביתן של KDM, בהכנה',
+        name: 'ARC וישראל',
+        endorse: 'הביתן של KDM',
+        prop: 'ישראל בתוך השיחה על עתיד המערב.',
+        desc: 'בכנס ARC של Alliance for Responsible Citizenship נפגשים הוגים ובונים מכל העולם סביב מערב בטוח בעצמו ואחראי.',
+        relation: 'מיזם של KDM · שותפות',
+        short: ['Alliance for Responsible Citizenship'],
         line: 'ביתן לכנס Alliance for Responsible Citizenship.',
         tag: 'שותפות · Alliance for Responsible Citizenship',
-        lead: 'KDM בונה ביתן לכנס ARC של Alliance for Responsible Citizenship, כדי להכניס את הבונים של ישראל לשיחה על עתיד המערב.',
+        lead: 'הביתן של KDM בכנס ARC של Alliance for Responsible Citizenship: הבונים של ישראל בתוך השיחה על עתיד המערב.',
         body: [
-          'ARC מכנס הוגים, מנהיגים ובונים מכל העולם סביב מערב בטוח בעצמו ואחראי. KDM מתכננת ביתן שיביא את ישראל לחדר הזה ויראה ישראל שאפשר לאהוב.',
+          'ARC מכנס הוגים, מנהיגים ובונים מכל העולם סביב מערב בטוח בעצמו ואחראי. הביתן של KDM מביא את ישראל לחדר הזה ומראה ישראל שאפשר לאהוב.',
         ],
-        facts: [['כנס', 'ARC, Alliance for Responsible Citizenship'], ['התפקיד שלנו', 'ביתן של KDM'], ['סטטוס', 'בהכנה']],
-        photoAlt: 'האולם בכנס ARC 2026 (הביתן עדיין בהכנה)',
+        facts: [['כנס', 'ARC, Alliance for Responsible Citizenship'], ['התפקיד שלנו', 'הביתן של KDM']],
+        photoAlt: 'האולם בכנס ARC',
         link: 'לאתר arcforum.com',
       },
       learning: {
@@ -478,7 +508,7 @@ export const COPY = {
     },
     people: {
       title: 'האנשים.',
-      lead: 'KDM היא העשייה הירושלמית של תיאו לנדאו ואביטל שרייבר לוי.',
+      lead: 'KDM היא החברה הירושלמית של תיאו לנדאו ואביטל שרייבר לוי.',
       list: [
         {
           name: 'תיאו לנדאו',
@@ -494,7 +524,7 @@ export const COPY = {
     },
     contact: {
       title: 'בואו נדבר.',
-      lead: 'כדי לעבוד איתנו, לתמוך במכון או לכל דבר אחר, כתבו לנו.',
+      lead: 'כדי לעבוד איתנו, או לכל דבר אחר, כתבו לנו.',
       cta: 'כתבו לשנינו',
       ventures: 'לכל מוסד יש אתר משלו:',
     },

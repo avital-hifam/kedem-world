@@ -421,3 +421,80 @@ a:hover > .arrow:not(.arrow--out) { transform: translateX(4px); }
   .founder--1 { grid-column: 1; }
   .founder--2 { grid-column: 2; margin-top: 48px; }
 }
+
+/* =====================================================================
+   19 Dec 2026: the firm first, then five ventures of equal weight, each an editorial feature.
+   ===================================================================== */
+/* the firm */
+.firm { padding-block: clamp(64px, 7vw, 120px); border-bottom: 1px solid var(--rule); }
+.firm__in { display: grid; grid-template-columns: 3fr 9fr; gap: 32px; }
+.firm__in > .label { padding-top: 16px; }
+.firm__title { font-size: var(--t-h2); color: var(--cobalt); letter-spacing: -.04em; line-height: .96; }
+[dir=rtl] .firm__title { letter-spacing: 0; line-height: 1.06; font-size: clamp(46px, 6vw, 96px); }
+.firm__body { font-family: var(--serif); font-size: var(--t-lead); line-height: 1.4; max-width: 34ch; margin-top: 26px; }
+.firm .actions { margin-top: 30px; }
+
+/* editorial links: words and an arrow, no boxes */
+.elink { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); font-weight: 500; font-size: 17px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.elink:hover { color: var(--cobalt); }
+.elink--quiet { color: var(--muted); font-weight: 400; border-bottom-color: var(--rule); }
+
+/* the ventures */
+.work--page { padding-top: 0; }
+.vlist { margin: 0; padding: 0; list-style: none; }
+.vrow { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 2.4vw, 40px); align-items: center; padding-block: clamp(44px, 4.6vw, 76px); border-bottom: 1px solid var(--rule); }
+.vrow__media { grid-column: 1 / span 5; grid-row: 1; }
+.vrow__text { grid-column: 7 / span 5; grid-row: 1; } /* one empty column: the wide gutter */
+.vrow--flip .vrow__media { grid-column: 8 / span 5; }
+.vrow--flip .vrow__text { grid-column: 2 / span 5; }
+
+/* the mat: the institution's own colour frames an intentional crop */
+.vm { position: relative; padding: clamp(14px, 1.6vw, 26px); padding-bottom: clamp(40px, 3.6vw, 56px); }
+.vm--school { background: var(--school); }
+.vm--ivri { background: var(--ivri); }
+.vm--stone { background: var(--stone); }
+.vm--ink { background: var(--ink); }
+.vm__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.vrow--school .vm__img { object-position: 50% 30% !important; }
+.vm__field { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.vm__field img { width: 54%; mix-blend-mode: multiply; }
+.vm__word { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 1px solid rgba(21, 23, 31, .18); }
+.vm__word span { font-family: var(--serif); font-size: clamp(64px, 8vw, 132px); color: var(--cobalt); line-height: 1; letter-spacing: -.03em; }
+/* the school's own emblem, small, set in the foot of its cobalt mat */
+.vm__emblem { position: absolute; inset-inline-end: clamp(14px, 1.6vw, 26px); bottom: 9px; height: clamp(24px, 2.2vw, 34px); width: auto; }
+
+.endorse { display: flex; align-items: baseline; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt); }
+[dir=rtl] .endorse { letter-spacing: 0; text-transform: none; font-size: 15px; }
+.endorse__n { font-family: var(--serif); font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.vrow--school .endorse { color: var(--school); }
+.vrow__name { font-size: clamp(36px, 3.4vw, 54px); letter-spacing: -.02em; margin-top: 14px; }
+[dir=rtl] .vrow__name { letter-spacing: 0; }
+.vrow__name a { text-decoration: none; }
+.vrow__name a:hover { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+.vrow--school .vrow__name { color: var(--school); }
+.vrow__prop { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; margin-top: 12px; }
+.vrow__desc { font-size: 16px; line-height: 1.6; color: var(--muted); margin-top: 12px; max-width: 46ch; }
+.vrow__facts { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 18px; font-size: 14px; }
+.vrow__facts span:not(:last-child)::after { content: '·'; margin-inline: 9px; color: var(--muted); }
+.vrow__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 22px; }
+.vrow__note { font-size: 13px; color: var(--muted); margin-top: 16px; max-width: 52ch; }
+
+/* contact, under the people */
+.contact-band { background: var(--cobalt); color: var(--ivory); padding-block: clamp(64px, 7vw, 120px); }
+.contact-band:focus { outline: none; }
+.contact-band .label { color: var(--ivory); opacity: .8; padding-top: 14px; }
+.contact-band__title { font-size: var(--t-h3); letter-spacing: -.025em; }
+[dir=rtl] .contact-band__title { letter-spacing: 0; }
+.contact-band__lead { font-family: var(--serif); font-size: var(--t-lead); margin-top: 16px; }
+.contact-band .contact__people { margin-top: 32px; display: grid; gap: 14px; }
+.contact-band .contact__people li { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.contact-band .contact__people .label { padding: 0; min-width: 200px; }
+.contact-band .contact__people a { color: var(--ivory); font-size: 20px; }
+.contact-band :focus-visible { outline-color: var(--ochre); }
+
+@media (max-width: 900px) {
+  .firm__in { grid-template-columns: 1fr; gap: 12px; }
+  .vrow, .vrow--flip { grid-template-columns: 1fr; row-gap: 26px; }
+  .vrow__media, .vrow--flip .vrow__media, .vrow__text, .vrow--flip .vrow__text { grid-column: 1; }
+  .vrow__text, .vrow--flip .vrow__text { grid-row: 2; }
+}

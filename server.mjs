@@ -23,7 +23,10 @@ createServer(async (req, res) => {
   if (url.pathname === '/health') { res.writeHead(200); return res.end('ok'); }
 
   // Old addresses from the first version of the site.
-  const moved = url.pathname.replace(/^\/(en|he)\/(toldot|stage|people)(\/|$)/, (m, l, k, end) => k === 'people' ? m : `/${l}/${k === 'toldot' ? '2pt1' : 'bama'}${end || '/'}`);
+  // Pages that were retired (19 Dec 2026): adult learning, the Institute, Ideas → home; Contact → under People.
+  const GONE = { toldot: '2pt1/', stage: 'bama/', contact: 'people/#contact', learning: '', institute: '', ideas: '' };
+  const m = url.pathname.match(/^\/(en|he)\/(toldot|stage|contact|learning|institute|ideas)(\/.*)?$/);
+  const moved = m ? `/${m[1]}/${GONE[m[2]]}` : url.pathname;
   if (moved !== url.pathname) { res.writeHead(301, { Location: moved }); return res.end(); }
 
   // "/" → the visitor's language (Hebrew if their browser prefers it).
