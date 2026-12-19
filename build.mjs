@@ -208,7 +208,7 @@ ${firm(t)}
       <p class="actions"><a class="link" href="${href(t, 'people')}">${esc(f.more)} ${ARR}</a></p>
     </div>
     ${f.people.map((p, i) => `<figure class="founder founder--${i + 1}">
-      <img src="/img/people/${p.key}.webp" alt="${esc(p.alt)}" width="${p.key === 'theo' ? 296 : 250}" height="${p.key === 'theo' ? 370 : 312}" loading="lazy">
+      <img src="/img/people/${p.key}.webp" alt="${esc(p.alt)}" width="${p.key === 'theo' ? 320 : 530}" height="${p.key === 'theo' ? 400 : 662}" loading="lazy">
       <figcaption><span class="founder__name">${esc(p.name)}</span><span class="founder__role">${esc(p.role)}</span><span class="founder__bio">${esc(p.short)}</span></figcaption>
     </figure>`).join('')}
   </div>
